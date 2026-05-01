@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantBazar | Online Plant Shop</title>
+    <link rel="icon" type="image/x-icon" href="logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ===== RESET & GLOBAL ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #fefefe;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 2.5rem;
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1b5e20;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .logo::before {
+            content: '🌿';
+            font-size: 2.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2e7d32;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 0.7rem 1.8rem;
+            border-radius: 2rem;
+            border: 2px solid #81c784;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: rgba(129, 199, 132, 0.1);
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.15);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.4),
+                        0 0 0 4px rgba(76, 175, 80, 0.1);
+        }
+
+        /* ===== PLANTS DROPDOWN MENU ===== */
+        .plants-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-trigger {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .dropdown-trigger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.5);
+            background: linear-gradient(135deg, #2e7d32, #1b5e20);
+        }
+
+        .dropdown-arrow {
+            font-size: 0.8rem;
+            transition: transform 0.4s ease;
+        }
+
+        .plants-dropdown:hover .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        /* Dropdown Menu */
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 15px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: 750px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+            z-index: 1001;
+            opacity: 0;
+            visibility: hidden;
+            border: 1px solid rgba(76, 175, 80, 0.2);
+        }
+
+        .plants-dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Dropdown Header */
+        .dropdown-header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(76, 175, 80, 0.15);
+        }
+
+        .dropdown-title {
+            font-size: 1.6rem;
+            color: #1b5e20;
+            margin-bottom: 8px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .dropdown-subtitle {
+            font-size: 0.95rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        /* Categories Grid */
+        .dropdown-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* Category Cards */
+        .dropdown-category-card {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 255, 248, 0.98));
+            border-radius: 16px;
+            border: 1px solid rgba(76, 175, 80, 0.15);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-category-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(76, 175, 80, 0.4);
+            box-shadow: 0 15px 30px rgba(76, 175, 80, 0.15);
+        }
+
+        .category-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            background-size: cover;
+            background-position: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+            border: 2px solid rgba(76, 175, 80, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown-category-card:hover .category-image {
+            transform: scale(1.05);
+        }
+
+        .category-info {
+            flex: 1;
+        }
+
+        .category-info h4 {
+            font-size: 1.1rem;
+            color: #1b5e20;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .category-info p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .category-count {
+            font-size: 0.8rem;
+            color: #4caf50;
+            font-weight: 700;
+            background: rgba(76, 175, 80, 0.12);
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 8px;
+            border: 1px solid rgba(76, 175, 80, 0.2);
+        }
+
+        /* View Collection Button inside cards */
+        .view-collection-btn.small-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 12px;
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .view-collection-btn.small-btn:hover {
+            background: linear-gradient(135deg, #2e7d32, #1b5e20);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(76, 175, 80, 0.3);
+        }
+
+        .view-collection-btn.small-btn i {
+            font-size: 10px;
+        }
+
+        /* Arrow Icon */
+        .category-arrow {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            font-size: 20px;
+            color: #4caf50;
+            opacity: 0.3;
+        }
+
+        /* Cart Neon Effect */
+        .cart-container {
+            position: relative;
+        }
+
+        .cart {
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #1b5e20;
+            position: relative;
+            transition: all 0.3s;
+            padding: 8px;
+            border-radius: 50%;
+            text-decoration: none;
+        }
+
+        .cart:hover {
+            transform: scale(1.1);
+            animation: neonGlow 1.5s infinite alternate;
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.4);
+            background: rgba(76, 175, 80, 0.1);
+        }
+
+        @keyframes neonGlow {
+            0% {
+                box-shadow: 0 0 10px rgba(76, 175, 80, 0.3),
+                            0 0 20px rgba(76, 175, 80, 0.2),
+                            inset 0 0 10px rgba(76, 175, 80, 0.1);
+                text-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+            }
+            100% {
+                box-shadow: 0 0 15px rgba(76, 175, 80, 0.6),
+                            0 0 30px rgba(76, 175, 80, 0.4),
+                            0 0 45px rgba(76, 175, 80, 0.3),
+                            inset 0 0 15px rgba(76, 175, 80, 0.2);
+                text-shadow: 0 0 10px rgba(76, 175, 80, 0.8),
+                             0 0 20px rgba(76, 175, 80, 0.6);
+            }
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: linear-gradient(135deg, #ff4757, #ff3838);
+            color: white;
+            font-size: 0.75rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 50%;
+            font-weight: 600;
+            min-width: 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(255, 71, 87, 0.3);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            height: 70vh;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-left: 5rem;
+            background-size: cover;
+            background-position: center;
+            animation: heroSlider 18s infinite ease-in-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.2) 100%);
+            z-index: 1;
+        }
+
+        .hero > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes heroSlider {
+            0%, 16.5% {
+                background-image: url("picture2.avif");
+                background-position: center center;
+                background-size: cover;
+            }
+            20%, 36.5% {
+                background-image: url("picture 1.jpeg");
+                background-position: center center;
+                background-size: cover;
+            }
+            40%, 56.5% {
+                background-image: url("picture.jfif");
+                background-position: center center;
+                background-size: cover;
+            }
+            60%, 76.5% {
+                background-image: url("oicture 3.avif");
+                background-position: center center;
+                background-size: cover;
+            }
+            80%, 96.5% {
+                background-image: url("picture 4.jpg");
+                background-position: center center;
+                background-size: cover;
+            }
+            100% {
+                background-image: url("picture6.jpg");
+                background-position: center center;
+                background-size: cover;
+            }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            max-width: 600px;
+            text-shadow: 3px 3px 12px rgba(0,0,0,0.7);
+            background: linear-gradient(to right, #ffffff, #e8f5e9);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: textGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes textGlow {
+            0% {
+                text-shadow: 3px 3px 12px rgba(0,0,0,0.7);
+            }
+            100% {
+                text-shadow: 3px 3px 20px rgba(76, 175, 80, 0.4), 0 0 30px rgba(76, 175, 80, 0.3);
+            }
+        }
+
+        .hero p {
+            margin: 1rem 0 2rem;
+            font-size: 1.25rem;
+            opacity: 0.95;
+            max-width: 500px;
+            background: rgba(0,0,0,0.4);
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+            border-left: 4px solid #4caf50;
+        }
+
+        .hero button {
+            width: 180px;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            border: none;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 2.5rem;
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.5), 0 0 0 2px rgba(255,255,255,0.1);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .hero button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.7s;
+        }
+
+        .hero button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(76, 175, 80, 0.6), 0 0 0 3px rgba(255,255,255,0.2);
+            letter-spacing: 1.5px;
+        }
+
+        .hero button:hover::before {
+            left: 100%;
+        }
+
+        /* ===== CATEGORIES ===== */
+        .categories {
+            padding: 4rem 2.5rem;
+            background: linear-gradient(180deg, #f8fff8 0%, #ffffff 100%);
+        }
+
+        .categories h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            color: #1b5e20;
+            margin-bottom: 2.5rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .categories h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, #4caf50, #81c784);
+            border-radius: 2px;
+        }
+
+       /* New Arrival Section */
+       .categories h2.new-arrival-heading {
+            text-align: center;
+            font-size: 2.8rem;
+            color: #1b5e20;
+            margin-bottom: 3.5rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0 2rem;
+            z-index: 1;
+        }
+
+        /* Gradient Text Effect */
+        .categories h2.new-arrival-heading span {
+            background: linear-gradient(45deg, #1b5e20, #4caf50, #2e7d32, #81c784);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientText 4s ease infinite;
+            position: relative;
+        }
+
+        @keyframes gradientText {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Underline Animation */
+        .categories h2.new-arrival-heading::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4caf50, #81c784, #4caf50);
+            background-size: 200% 100%;
+            border-radius: 2px;
+            animation: underlineGrow 1.5s ease forwards 0.5s, underlineGlow 3s linear infinite;
+        }
+
+        @keyframes underlineGrow {
+            from {
+                width: 0;
+            }
+            to {
+                width: 180px;
+            }
+        }
+
+        @keyframes underlineGlow {
+            0% {
+                background-position: -200% 0;
+            }
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        /* Floating Animation */
+        .categories h2.new-arrival-heading {
+            animation: floatingText 3s ease-in-out infinite;
+        }
+
+        @keyframes floatingText {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+
+        .categories h2.new-arrival-heading .leaf-right {
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%) rotate(15deg);
+            font-size: 2rem;
+            animation: leafFloat 4s ease-in-out infinite reverse;
+            opacity: 0.8;
+        }
+
+        @keyframes leafFloat {
+            0%, 100% {
+                transform: translateY(-50%) rotate(-15deg);
+            }
+            50% {
+                transform: translateY(-60%) rotate(-10deg);
+            }
+        }
+
+        /* Text Shadow Glow */
+        .categories h2.new-arrival-heading {
+            text-shadow: 
+                0 0 10px rgba(76, 175, 80, 0.2),
+                0 0 20px rgba(76, 175, 80, 0.1),
+                0 0 30px rgba(76, 175, 80, 0.05);
+        }
+
+        /* Hover Effect */
+        .categories h2.new-arrival-heading:hover span {
+            animation: gradientText 2s ease infinite;
+        }
+
+        .categories h2.new-arrival-heading:hover::after {
+            animation: underlineGlow 1s linear infinite;
+        }
+
+        .new-arrival-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 5rem;
+        }
+
+        .new-arrival {
+            width: 100%;
+            max-width: 1000px;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 
+                0 30px 60px rgba(46, 125, 50, 0.25),
+                0 0 0 2px rgba(255, 255, 255, 0.1),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+            background: linear-gradient(145deg, #ffffff, #f8fff8);
+            position: relative;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 8px solid rgba(255, 255, 255, 0.9);
+        }
+
+        .new-arrival:hover {
+            transform: translateY(-10px);
+            box-shadow: 
+                0 40px 80px rgba(46, 125, 50, 0.35),
+                0 0 0 3px rgba(255, 255, 255, 0.15),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Large Frame for Images */
+        .arrival-frame {
+            width: 100%;
+            height: 500px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px 20px 0 0;
+        }
+
+        /* Individual Slide - SMOOTH TRANSITION */
+        .arrival-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: translateX(20px);
+        }
+
+        .arrival-slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+            z-index: 1;
+        }
+
+        /* Full Size Image with Smooth Zoom */
+        .slide-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: transform 12s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .arrival-slide.active .slide-image {
+            transform: scale(1.08);
+        }
+
+        /* Overlay for Text */
+        .slide-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                rgba(0, 0, 0, 0.7) 0%,
+                rgba(0, 0, 0, 0.4) 50%,
+                rgba(0, 0, 0, 0.1) 100%
+            );
+            display: flex;
+            align-items: center;
+            padding-left: 4rem;
+            z-index: 2;
+        }
+
+        .slide-content {
+            max-width: 500px;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            transform: translateX(0);
+            opacity: 1;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
+        }
+
+        .arrival-slide.active .slide-content {
+            animation: fadeInUp 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide-content h3 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #ffffff;
+            letter-spacing: 1px;
+            background: linear-gradient(to right, #ffffff, #e8f5e9);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.4s;
+        }
+
+        .arrival-slide.active .slide-content h3 {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-content p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            opacity: 0;
+            max-width: 450px;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.5s;
+        }
+
+        .arrival-slide.active .slide-content p {
+            opacity: 0.9;
+            transform: translateY(0);
+        }
+
+        .buy-btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: 
+                0 10px 25px rgba(76, 175, 80, 0.4),
+                0 0 0 2px rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.6s;
+        }
+
+        .arrival-slide.active .buy-btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .buy-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent
+            );
+            transition: left 0.7s;
+        }
+
+        .buy-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 15px 35px rgba(76, 175, 80, 0.6),
+                0 0 0 3px rgba(255, 255, 255, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .buy-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Navigation Dots Only (Arrow Removed) */
+        .slide-nav {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px 20px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-dot:hover {
+            background: rgba(255, 255, 255, 0.7);
+            transform: scale(1.2);
+        }
+
+        .nav-dot.active {
+            background: #4caf50;
+            width: 40px;
+            border-radius: 10px;
+            border: 2px solid white;
+            box-shadow: 
+                0 0 15px rgba(76, 175, 80, 0.8),
+                inset 0 0 5px rgba(255, 255, 255, 0.5);
+            animation: dotPulse 2s infinite;
+        }
+
+        @keyframes dotPulse {
+            0%, 100% {
+                box-shadow: 
+                    0 0 15px rgba(76, 175, 80, 0.8),
+                    inset 0 0 5px rgba(255, 255, 255, 0.5);
+            }
+            50% {
+                box-shadow: 
+                    0 0 20px rgba(76, 175, 80, 1),
+                    inset 0 0 8px rgba(255, 255, 255, 0.7);
+            }
+        }
+
+        /* Category Grid */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 1.2rem;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.07);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            border: 1px solid rgba(76, 175, 80, 0.1);
+        }
+
+        /* NEON GLOW EFFECT ON HOVER */
+        .category-card:hover {
+            transform: translateY(-10px);
+            animation: neonGlowEffect 1.5s infinite alternate;
+            box-shadow: 
+                0 0 15px rgba(76, 175, 80, 0.4),
+                0 20px 35px rgba(76, 175, 80, 0.15);
+            border-color: rgba(76, 175, 80, 0.3);
+        }
+
+        @keyframes neonGlowEffect {
+            0% {
+                box-shadow: 
+                    0 0 10px rgba(76, 175, 80, 0.3),
+                    0 20px 35px rgba(76, 175, 80, 0.15),
+                    inset 0 0 10px rgba(76, 175, 80, 0.1);
+            }
+            100% {
+                box-shadow: 
+                    0 0 20px rgba(76, 175, 80, 0.6),
+                    0 25px 45px rgba(76, 175, 80, 0.2),
+                    inset 0 0 15px rgba(76, 175, 80, 0.2),
+                    0 0 0 2px rgba(76, 175, 80, 0.1);
+            }
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, #4caf50, #81c784);
+        }
+
+        .category-image-container {
+            position: relative;
+            width: 100%;
+            height: 160px;
+            overflow: hidden;
+        }
+
+        /* Image Transitions */
+        .category-image {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.6s;
+        }
+
+        .category-card:hover .category-image {
+            transform: scale(1.05);
+        }
+
+        /* Flower Plants - 3 Image Transition */
+        .category-card:nth-child(1) .category-image {
+            animation: flowerTransition 12s infinite ease-in-out;
+        }
+
+        /* Fruit Plants - 3 Image Transition */
+        .category-card:nth-child(2) .category-image {
+            animation: fruitTransition 12s infinite ease-in-out;
+        }
+
+        /* Seeds - 3 Image Transition */
+        .category-card:nth-child(3) .category-image {
+            animation: seedTransition 12s infinite ease-in-out;
+        }
+
+        /* Indoor Plants - 3 Image Transition */
+        .category-card:nth-child(4) .category-image {
+            animation: indoorTransition 12s infinite ease-in-out;
+        }
+
+        /* Transition Animations */
+        @keyframes flowerTransition {
+            0%, 33% {
+                background-image: url('flower.jpg');
+                opacity: 1;
+            }
+            34%, 66% {
+                background-image: url('joba.jpg');
+                opacity: 1;
+            }
+            67%, 100% {
+                background-image: url('orchid.jpg');
+                opacity: 1;
+            }
+        }
+
+        @keyframes fruitTransition {
+            0%, 33% {
+                background-image: url('fruits.jpg');
+                opacity: 1;
+            }
+            34%, 66% {
+                background-image: url('m.webp');
+                opacity: 1;
+            }
+            67%, 100% {
+                background-image: url('m8.jpeg');
+                opacity: 1;
+            }
+        }
+
+        @keyframes seedTransition {
+            0%, 33% {
+                background-image: url('seed.jpg');
+                opacity: 1;
+            }
+            34%, 66% {
+                background-image: url('v4.jfif');
+                opacity: 1;
+            }
+            67%, 100% {
+                background-image: url('v1.webp');
+                opacity: 1;
+            }
+        }
+
+        @keyframes indoorTransition {
+            0%, 33% {
+                background-image: url('i8.jpeg');
+                opacity: 1;
+            }
+            34%, 66% {
+                background-image: url('i7.jpeg');
+                opacity: 1;
+            }
+            67%, 100% {
+                background-image: url('i9.jpeg');
+                opacity: 1;
+            }
+        }
+
+        .category-content {
+            padding: 1.2rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .category-content h3 {
+            color: #2e7d32;
+            font-size: 1.2rem;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            position: relative;
+            display: inline-block;
+        }
+
+        .category-content h3::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, #4caf50, #81c784);
+            transition: width 0.2s ease;
+        }
+
+        .category-card:hover .category-content h3::after {
+            width: 100%;
+        }
+
+        .category-content p {
+            color: #666;
+            font-size: 0.85rem;
+            margin-bottom: 1.2rem;
+            line-height: 1.4;
+        }
+
+        /* NEON GLOW ON BUTTON */
+        .category-content a {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border: 2px solid #4caf50;
+            color: #2e7d32;
+            text-decoration: none;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-content a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent
+            );
+            transition: left 0.7s;
+        }
+
+        .category-card:hover .category-content a {
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-3px);
+            animation: buttonGlow 1s infinite alternate;
+            box-shadow: 
+                0 0 10px rgba(76, 175, 80, 0.5),
+                0 8px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .category-card:hover .category-content a::before {
+            left: 100%;
+        }
+
+        @keyframes buttonGlow {
+            0% {
+                box-shadow: 
+                    0 0 8px rgba(76, 175, 80, 0.4),
+                    0 8px 15px rgba(76, 175, 80, 0.3);
+            }
+            100% {
+                box-shadow: 
+                    0 0 15px rgba(76, 175, 80, 0.7),
+                    0 10px 20px rgba(76, 175, 80, 0.5),
+                    0 0 0 2px rgba(76, 175, 80, 0.1);
+            }
+        }
+
+        /* Additional neon effect for the top border */
+        .category-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #4caf50, #81c784, #4caf50);
+            background-size: 200% 100%;
+            animation: borderGlow 2s linear infinite;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .category-card:hover::after {
+            opacity: 1;
+        }
+
+        @keyframes borderGlow {
+            0% {
+                background-position: -200% 0;
+            }
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        /* ===== FEATURES ===== */
+        .features {
+            padding: 4rem 2.5rem;
+            background: linear-gradient(180deg, #ffffff, #f1f8e9);
+        }
+
+        .features-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border-radius: 1.2rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.07);
+            transition: all 0.4s;
+            border: 1px solid rgba(76, 175, 80, 0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px rgba(76, 175, 80, 0.15);
+        }
+
+        .feature-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.2rem;
+            display: block;
+        }
+
+        .feature-card h3 {
+            color: #1b5e20;
+            margin-bottom: 0.6rem;
+            font-size: 1.2rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: linear-gradient(135deg, #1b5e20, #2e7d32);
+            color: white;
+            padding: 3rem 2rem 1.5rem;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .footer-box h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+            color: #c8e6c9;
+            position: relative;
+            padding-bottom: 0.6rem;
+        }
+
+        .footer-box h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: #81c784;
+            border-radius: 2px;
+        }
+
+        .footer-box p, .footer-box a {
+            color: #e8f5e9;
+            line-height: 1.6;
+            font-size: 0.85rem;
+        }
+
+        .footer-box ul {
+            list-style: none;
+        }
+
+        .footer-box ul li {
+            margin-bottom: 0.6rem;
+        }
+
+        .footer-box ul li a {
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-box ul li a:hover {
+            color: #81c784;
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1.2rem;
+        }
+
+        .social-link {
+            background: rgba(255,255,255,0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+            text-decoration: none;
+            color: white;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        /* Facebook specific */
+        .social-link:nth-child(1):hover {
+            background: linear-gradient(135deg, #1877F2, #0d5cb6);
+            box-shadow: 0 5px 15px rgba(24, 119, 242, 0.4);
+        }
+
+        /* Instagram specific */
+        .social-link:nth-child(2):hover {
+            background: linear-gradient(135deg, #E1306C, #833AB4);
+            box-shadow: 0 5px 15px rgba(225, 48, 108, 0.4);
+        }
+
+        /* YouTube specific */
+        .social-link:nth-child(3):hover {
+            background: linear-gradient(135deg, #FF0000, #CC0000);
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.4);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.8rem;
+            color: #c8e6c9;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .navbar {
+                padding: 1rem 2rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero {
+                padding-left: 2rem;
+                height: 60vh;
+                text-align: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .dropdown-menu {
+                width: 600px;
+                left: -100px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 1.5rem;
+                height: 50vh;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .categories, .features {
+                padding: 2.5rem 1.5rem;
+            }
+            
+            .category-grid, .features-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .new-arrival {
+                width: 95%;
+            }
+            
+            .dropdown-menu {
+                width: 400px;
+                left: -150px;
+            }
+            
+            .dropdown-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links a {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 0.9rem;
+                padding: 0.6rem 1rem;
+            }
+            
+            .categories h2 {
+                font-size: 1.8rem;
+            }
+            
+            .dropdown-menu {
+                width: 320px;
+                left: -150px;
+                padding: 20px;
+            }
+            
+            .dropdown-category-card {
+                padding: 15px;
+            }
+            
+            .category-image {
+                width: 70px;
+                height: 70px;
+                margin-right: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <a href="#" class="logo">PlantBazar</a>
+    
+    <ul class="nav-links">
+        <li><a href="forntp.html">Home</a></li>
+        
+               
+        <!-- Plants Dropdown -->
+        <li class="plants-dropdown">
+            <button class="dropdown-trigger">
+                Plants 
+                <span class="dropdown-arrow">▼</span>
+            </button>
+            
+            <div class="dropdown-menu">
+                <!-- Header Section -->
+                <div class="dropdown-header">
+                    <h3 class="dropdown-title">
+                        <i class="fas fa-leaf"></i>
+                        Plant Categories
+                    </h3>
+                    <p class="dropdown-subtitle">Browse our beautiful collection of plants</p>
+                </div>
+                
+                <!-- Categories Grid -->
+                <div class="dropdown-grid">
+                    <!-- Flower Plants -->
+                    <div class="dropdown-category-card">
+                        <div class="category-image" style="background-image: url('flower.jpg');"></div>
+                        <div class="category-info">
+                            <h4>Flower Plants</h4>
+                            <p>Rose, Lily, Tulip & more</p>
+                            <span class="category-count">42 plants</span>
+                            <a href="flower1.html" class="view-collection-btn small-btn">
+                                <i class="fas fa-arrow-right"></i>
+                                View Collection
+                            </a>
+                        </div>
+                        <div class="category-arrow">→</div>
+                    </div>
+                    
+                    <!-- Fruit Plants -->
+                    <div class="dropdown-category-card">
+                        <div class="category-image" style="background-image: url('fruits.jpg');"></div>
+                        <div class="category-info">
+                            <h4>Fruit Plants</h4>
+                            <p>Mango, Guava, Lemon</p>
+                            <span class="category-count">28 plants</span>
+                            <a href="fruit1.html" class="view-collection-btn small-btn">
+                                <i class="fas fa-arrow-right"></i>
+                                View Collection
+                            </a>
+                        </div>
+                        <div class="category-arrow">→</div>
+                    </div>
+                    
+                    <!-- Seeds -->
+                    <div class="dropdown-category-card">
+                        <div class="category-image" style="background-image: url('seed.jpg');"></div>
+                        <div class="category-info">
+                            <h4>Seeds</h4>
+                            <p>Vegetable & Flower seeds</p>
+                            <span class="category-count">65 items</span>
+                            <a href="seed1.html" class="view-collection-btn small-btn">
+                                <i class="fas fa-arrow-right"></i>
+                                View Collection
+                            </a>
+                        </div>
+                        <div class="category-arrow">→</div>
+                    </div>
+                    
+                    <!-- Indoor Plants -->
+                    <div class="dropdown-category-card">
+                        <div class="category-image" style="background-image: url('i7.jpeg');"></div>
+                        <div class="category-info">
+                            <h4>Indoor Plants</h4>
+                            <p>Snake plant, Money plant</p>
+                            <span class="category-count">35 plants</span>
+                            <a href="indoor1.html" class="view-collection-btn small-btn">
+                                <i class="fas fa-arrow-right"></i>
+                                View Collection
+                            </a>
+                        </div>
+                        <div class="category-arrow">→</div>
+                    </div>
+                </div>
+            </div>
+        </li>
+        
+        <li><a href="review.html">Reviews</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    
+    <div class="cart-container">
+        <a href="cart.html" class="cart">🛒 <span class="cart-count">0</span></a>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <h1>Bring Nature to Your Home</h1>
+    <p>Flowers, Fruits, Seeds & Indoor Plants - Fresh from our nursery</p>
+    
+</section>
+
+<!-- Categories Section -->
+<section class="categories">
+    <h2 class="new-arrival-heading">
+        <span>New Arrival</span>
+        <span class="leaf-right">🌿</span>
+    </h2>
+    
+    <div class="new-arrival-container">
+        <div class="new-arrival">
+            <!-- Single Large Frame -->
+            <div class="arrival-frame">
+                <!-- Peace Lily Slide -->
+                <div class="arrival-slide active">
+                    <div class="slide-image" style="background-image: url('a.jpg');"></div>
+                    <div class="slide-overlay">
+                        <div class="slide-content">
+                            <h3>Thai Rose</h3>
+                            <p>Beautiful indoor flowering plant with air purifying qualities. Perfect for home decor.</p>
+                            <a href="#" class="buy-btn">Buy Now </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Money Plant Slide -->
+                <div class="arrival-slide">
+                    <div class="slide-image" style="background-image: url('i4.jpeg');"></div>
+                    <div class="slide-overlay">
+                        <div class="slide-content">
+                            <h3>Money Plant</h3>
+                            <p>Fast growing air purifying indoor plant. Brings prosperity and fresh air.</p>
+                            <a href="#" class="buy-btn">Buy Now </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Aloe Vera Slide -->
+                <div class="arrival-slide">
+                    <div class="slide-image" style="background-image: url('al.jpg');"></div>
+                    <div class="slide-overlay">
+                        <div class="slide-content">
+                            <h3>Aloe Vera</h3>
+                            <p>Medicinal succulent with healing properties. Easy to maintain and care for.</p>
+                            <a href="#" class="buy-btn">Buy Now </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Orchid Slide -->
+                <div class="arrival-slide">
+                    <div class="slide-image" style="background-image: url('a3.jpg');"></div>
+                    <div class="slide-overlay">
+                        <div class="slide-content">
+                            <h3>Cosmos Collection</h3>
+                            <p>Exotic flowering plants that add elegance to any space.</p>
+                            <a href="#" class="buy-btn">Buy Now </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation Dots Only (No Arrows) -->
+            <div class="slide-nav">
+                <span class="nav-dot active" data-slide="0"></span>
+                <span class="nav-dot" data-slide="1"></span>
+                <span class="nav-dot" data-slide="2"></span>
+                <span class="nav-dot" data-slide="3"></span>
+            </div>
+        </div>
+    </div>
+
+    <h2>Our Plant Categories</h2>
+    <div class="category-grid">
+        <div class="category-card">
+            <div class="category-image-container">
+                <div class="category-image"></div>
+            </div>
+            <div class="category-content">
+                <h3>Flower Plants</h3>
+                <p>Rose, Lily, Tulip & more vibrant flowers</p>
+                <a href="flower1.html">View Collection</a>
+            </div>
+        </div>
+        
+        <div class="category-card">
+            <div class="category-image-container">
+                <div class="category-image"></div>
+            </div>
+            <div class="category-content">
+                <h3>Fruit Plants</h3>
+                <p>Mango, Guava, Lemon & organic fruits</p>
+                <a href="fruit1.html">View Collection</a>
+            </div>
+        </div>
+        
+        <div class="category-card">
+            <div class="category-image-container">
+                <div class="category-image"></div>
+            </div>
+            <div class="category-content">
+                <h3>Seeds</h3>
+                <p>Vegetable & Flower seeds for your garden</p>
+                <a href="seed1.html">View Collection</a>
+            </div>
+        </div>
+        
+        <div class="category-card">
+            <div class="category-image-container">
+                <div class="category-image"></div>
+            </div>
+            <div class="category-content">
+                <h3>Indoor Plants</h3>
+                <p>Snake plant, Money plant & air purifiers</p>
+                <a href="indoor1.html">View Collection</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features">
+    <div class="features-container">
+        <div class="feature-card">
+            <span class="icon">🌱</span>
+            <h3>Fresh Plants</h3>
+            <p>Direct from our certified nurseries</p>
+        </div>
+        
+        <div class="feature-card">
+            <span class="icon">🚚</span>
+            <h3>Fast Delivery</h3>
+            <p>All over Bangladesh within 3-5 days</p>
+        </div>
+        
+        <div class="feature-card">
+            <span class="icon">💚</span>
+            <h3>Plant Care</h3>
+            <p>Expert care guide with every plant</p>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-box">
+            <h3>PlantBazar</h3>
+            <p>Your trusted online plant shop. Grow green, live healthy & spread nature's beauty in your home.</p>
+            <div class="social-icons">
+                <a href="https://www.facebook.com" target="_blank" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com" target="_blank" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.youtube.com" target="_blank" class="social-link"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="forntp.html">Home</a></li>
+                <li><a href="flower1.html">Flower Plants</a></li>
+                <li><a href="fruit1.html">Fruit Plants</a></li>
+                <li><a href="seed1.html">Seed Plants</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-box">
+            <h3>Contact Info</h3>
+            <p>📍 Dhaka, Bangladesh</p>
+            <p>📞 +880 1234-567890</p>
+            <p>📧 plantbazar@gmail.com</p>
+        </div>
+        
+        <div class="footer-box">
+            <h3>Newsletter</h3>
+            <p>Subscribe for plant care tips & exclusive offers</p>
+            <input type="email" placeholder="Your email" style="padding:8px; border:none; border-radius:5px; margin-top:8px; width:100%; font-size:0.9rem;">
+            <button style="margin-top:8px; padding:8px 16px; background:#4caf50; color:white; border:none; border-radius:5px; cursor:pointer; font-size:0.9rem;">Subscribe</button>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>© 2026 PlantBazar • Grow Green, Live Green • All rights reserved</p>
+    </div>
+</footer>
+
+<script>
+    // JavaScript for slide navigation
+    document.addEventListener('DOMContentLoaded', function() {
+        const slides = document.querySelectorAll('.arrival-slide');
+        const dots = document.querySelectorAll('.nav-dot');
+        let currentSlide = 0;
+        let slideInterval;
+
+        function showSlide(index) {
+            // Hide all slides
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+                slide.style.opacity = '0';
+            });
+            
+            // Remove active class from all dots
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            // Show current slide
+            slides[index].classList.add('active');
+            slides[index].style.opacity = '1';
+            
+            // Add active class to current dot
+            dots[index].classList.add('active');
+            
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            let nextIndex = (currentSlide + 1) % slides.length;
+            showSlide(nextIndex);
+        }
+
+        // Event listeners for dots
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showSlide(index);
+                resetInterval();
+            });
+        });
+
+        // Auto-slide function
+        function startInterval() {
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+
+        function resetInterval() {
+            clearInterval(slideInterval);
+            startInterval();
+        }
+
+        // Initialize
+        showSlide(0);
+        startInterval();
+
+        // Pause on hover
+        const frame = document.querySelector('.arrival-frame');
+        frame.addEventListener('mouseenter', () => {
+            clearInterval(slideInterval);
+        });
+
+        frame.addEventListener('mouseleave', () => {
+            resetInterval();
+        });
+    });
+</script>
+
+</body>
+</html>

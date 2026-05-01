@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantBazar - Shopping Cart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f9fff9 0%, #f0f9f0 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 30px rgba(76, 175, 80, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(129, 199, 132, 0.2);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #1b5e20;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .logo::before {
+            content: '🌿';
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 0.8rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2e7d32;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.5rem 1.2rem;
+            border-radius: 1.5rem;
+            border: 2px solid #81c784;
+            transition: all 0.3s ease;
+            background: rgba(129, 199, 132, 0.1);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+		
+        /* ===== PLANTS DROPDOWN MENU ===== */
+        .plants-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-trigger {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .dropdown-trigger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.5);
+            background: linear-gradient(135deg, #2e7d32, #1b5e20);
+        }
+
+        .dropdown-arrow {
+            font-size: 0.8rem;
+            transition: transform 0.4s ease;
+        }
+
+        .plants-dropdown:hover .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        /* Dropdown Menu */
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 15px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: 750px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+            z-index: 1001;
+            opacity: 0;
+            visibility: hidden;
+            border: 1px solid rgba(76, 175, 80, 0.2);
+        }
+
+        .plants-dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Dropdown Header */
+        .dropdown-header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(76, 175, 80, 0.15);
+        }
+
+        .dropdown-title {
+            font-size: 1.6rem;
+            color: #1b5e20;
+            margin-bottom: 8px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .dropdown-subtitle {
+            font-size: 0.95rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        /* Categories Grid */
+        .dropdown-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* Category Cards */
+        .dropdown-category-card {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 255, 248, 0.98));
+            border-radius: 16px;
+            border: 1px solid rgba(76, 175, 80, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            background-size: cover;
+            background-position: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+            border: 2px solid rgba(76, 175, 80, 0.2);
+        }
+
+        .category-info {
+            flex: 1;
+        }
+
+        .category-info h4 {
+            font-size: 1.1rem;
+            color: #1b5e20;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .category-info p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .category-count {
+            font-size: 0.8rem;
+            color: #4caf50;
+            font-weight: 700;
+            background: rgba(76, 175, 80, 0.12);
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 8px;
+            border: 1px solid rgba(76, 175, 80, 0.2);
+        }
+
+        /* View Collection Button inside cards */
+        .view-collection-btn.small-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 12px;
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .view-collection-btn.small-btn:hover {
+            background-color: #2e7d32;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(76, 175, 80, 0.3);
+        }
+
+        .view-collection-btn.small-btn i {
+            font-size: 10px;
+        }
+
+        /* Arrow Icon */
+        .category-arrow {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            font-size: 20px;
+            color: #4caf50;
+            opacity: 0.3;
+        }
+
+        .cart-container {
+            position: relative;
+        }
+
+        .cart {
+            font-size: 1.5rem;
+            color: #1b5e20;
+            position: relative;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.3s;
+            background: linear-gradient(135deg, rgba(129, 199, 132, 0.2), rgba(76, 175, 80, 0.1));
+            box-shadow: 0 3px 10px rgba(76, 175, 80, 0.2);
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: linear-gradient(135deg, #ff6b6b, #ff4757);
+            color: white;
+            font-size: 0.65rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 50%;
+            font-weight: 700;
+            min-width: 18px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(255, 107, 107, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* ===== CART HEADER ===== */
+        .cart-header-section {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 2.5rem 0;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cart-header-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #4caf50, #2e7d32, #1b5e20);
+        }
+
+        .cart-header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cart-header-content h1 {
+            font-size: 2.2rem;
+            color: #1b5e20;
+            margin-bottom: 0.6rem;
+            font-weight: 800;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(135deg, #1b5e20 0%, #4caf50 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        .cart-header-content p {
+            color: #2e7d32;
+            font-size: 1rem;
+            opacity: 0.9;
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        /* ===== PLANTS SECTION ===== */
+        .plants-section {
+            padding: 3rem 0;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #1b5e20;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #4caf50, #2e7d32);
+        }
+
+        .plants-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 0 1.5rem;
+        }
+
+        .plant-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(129, 199, 132, 0.2);
+        }
+
+        .plant-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(76, 175, 80, 0.2);
+        }
+
+        .plant-image {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .plant-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .plant-card:hover .plant-image img {
+            transform: scale(1.05);
+        }
+
+        .plant-info {
+            padding: 1.5rem;
+        }
+
+        .plant-info h3 {
+            font-size: 1.2rem;
+            color: #1b5e20;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .plant-info p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .plant-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .plant-tag {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            color: #2e7d32;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .plant-price {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #2e7d32;
+            margin-bottom: 1rem;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .add-to-cart-btn:hover {
+            background: linear-gradient(135deg, #2e7d32, #1b5e20);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .add-to-cart-btn.added {
+            background: linear-gradient(135deg, #ff6b6b, #ff4757);
+            animation: addedAnimation 0.5s ease;
+        }
+
+        @keyframes addedAnimation {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* ===== CART LAYOUT ===== */
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+            padding: 0 1.5rem 4rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 1100px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+                max-width: 700px;
+                margin: 0 auto;
+            }
+        }
+
+        /* ===== CART ITEMS ===== */
+        .cart-items-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(76, 175, 80, 0.1);
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(129, 199, 132, 0.3);
+        }
+
+        .cart-items-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #4caf50, #81c784, #c8e6c9);
+        }
+
+        .cart-section-title {
+            font-size: 1.3rem;
+            color: #1b5e20;
+            margin-bottom: 1.8rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e8f5e9;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-section-title i {
+            color: #4caf50;
+            background: rgba(76, 175, 80, 0.1);
+            padding: 8px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* ===== CART ITEM ===== */
+        .cart-item {
+            display: grid;
+            grid-template-columns: 2.5fr 1fr 1.2fr 1fr;
+            align-items: center;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(129, 199, 132, 0.2);
+            position: relative;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .cart-item {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                padding: 1.8rem;
+                border: 2px solid #e8f5e9;
+                border-radius: 15px;
+                margin-bottom: 1.5rem;
+            }
+        }
+
+        .item-info {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .item-image {
+            width: 90px;
+            height: 90px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            flex-shrink: 0;
+        }
+
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .item-details h3 {
+            font-size: 1.1rem;
+            color: #1b5e20;
+            margin-bottom: 0.4rem;
+            font-weight: 700;
+        }
+
+        .item-details p {
+            color: #666;
+            font-size: 0.85rem;
+            margin-bottom: 0.8rem;
+            max-width: 300px;
+            line-height: 1.4;
+        }
+
+        .item-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .item-tag {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            color: #2e7d32;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .item-price {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #2e7d32;
+            background: rgba(129, 199, 132, 0.1);
+            padding: 0.6rem 1rem;
+            border-radius: 10px;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: #f9fff9;
+            padding: 0.5rem;
+            border-radius: 12px;
+            border: 2px solid #e8f5e9;
+            width: fit-content;
+        }
+
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .qty-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .qty-input {
+            width: 45px;
+            text-align: center;
+            border: none;
+            background: transparent;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1b5e20;
+        }
+
+        .item-total {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #1b5e20;
+            background: linear-gradient(135deg, rgba(129, 199, 132, 0.2), rgba(76, 175, 80, 0.1));
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 1.2rem;
+            right: 1.2rem;
+            background: linear-gradient(135deg, #ff6b6b, #ff4757);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .remove-btn:hover {
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        /* ===== CART ACTIONS ===== */
+        .cart-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2.5rem;
+            padding-top: 1.8rem;
+            border-top: 2px solid #e8f5e9;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 2px solid transparent;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border-color: #4caf50;
+            color: #2e7d32;
+            box-shadow: 0 3px 10px rgba(76, 175, 80, 0.2);
+        }
+
+        .btn-outline:hover {
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+            border: none;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(76, 175, 80, 0.4);
+        }
+
+        /* ===== ORDER SUMMARY ===== */
+        .order-summary {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(76, 175, 80, 0.1);
+            padding: 2rem;
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+            border: 1px solid rgba(129, 199, 132, 0.3);
+        }
+
+        .order-summary h2 {
+            color: #1b5e20;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e8f5e9;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .order-summary h2 i {
+            font-size: 1.2rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px dashed rgba(129, 199, 132, 0.5);
+            font-size: 0.95rem;
+        }
+
+        .summary-row.total {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #1b5e20;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #e8f5e9;
+            border-bottom: none;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            margin-top: 1.5rem;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .empty-cart-message {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            background: linear-gradient(135deg, #f9fff9, #e8f5e9);
+            border-radius: 15px;
+            margin-top: 1.5rem;
+            border: 2px dashed #81c784;
+        }
+
+        .empty-cart-message h3 {
+            color: #1b5e20;
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .empty-cart-message p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+
+        /* ===== FOOTER - UPDATED TO MATCH SEED1 EXACTLY ===== */
+        .footer {
+            background: linear-gradient(135deg, #1b5e20, #2e7d32);
+            color: white;
+            padding: 3rem 2rem 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .footer-box h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+            color: #c8e6c9;
+            position: relative;
+            padding-bottom: 0.6rem;
+        }
+
+        .footer-box h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: #81c784;
+            border-radius: 2px;
+        }
+
+        .footer-box p, .footer-box a {
+            color: #e8f5e9;
+            line-height: 1.6;
+            font-size: 0.85rem;
+            text-decoration: none;
+        }
+
+        .footer-box a:hover {
+            color: #81c784;
+            padding-left: 5px;
+        }
+
+        .footer-box ul {
+            list-style: none;
+        }
+
+        .footer-box ul li {
+            margin-bottom: 0.6rem;
+        }
+
+        .footer-box ul li a {
+            text-decoration: none;
+            transition: color 0.3s;
+            color: #e8f5e9;
+        }
+
+        .footer-box ul li a:hover {
+            color: #81c784;
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1.2rem;
+        }
+
+        .social-link {
+            background: rgba(255,255,255,0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+            text-decoration: none;
+            color: white;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        /* Facebook specific */
+        .social-link:nth-child(1):hover {
+            background: linear-gradient(135deg, #1877F2, #0d5cb6);
+            box-shadow: 0 5px 15px rgba(24, 119, 242, 0.4);
+        }
+
+        /* Instagram specific */
+        .social-link:nth-child(2):hover {
+            background: linear-gradient(135deg, #E1306C, #833AB4);
+            box-shadow: 0 5px 15px rgba(225, 48, 108, 0.4);
+        }
+
+        /* YouTube specific */
+        .social-link:nth-child(3):hover {
+            background: linear-gradient(135deg, #FF0000, #CC0000);
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.4);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.8rem;
+            color: #c8e6c9;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0.8rem 1rem;
+                flex-wrap: wrap;
+                gap: 0.8rem;
+                justify-content: space-between;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .nav-links {
+                gap: 0.4rem;
+            }
+            
+            .nav-links a {
+                padding: 0.4rem 1rem;
+                font-size: 0.85rem;
+            }
+            
+            .cart {
+                font-size: 1.3rem;
+            }
+            
+            .cart-header-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .cart-header-content p {
+                font-size: 0.9rem;
+            }
+            
+            .plants-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1.5rem;
+            }
+            
+            .cart-layout {
+                padding: 0 1rem 3rem;
+                gap: 1.5rem;
+            }
+            
+            .cart-items-container,
+            .order-summary {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cart-header-content h1 {
+                font-size: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .plants-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart-section-title {
+                font-size: 1.1rem;
+            }
+            
+            .item-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .item-image {
+                width: 100%;
+                height: 160px;
+            }
+            
+            .cart-actions {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar">
+    <a href="#" class="logo">PlantBazar</a>
+     <ul class="nav-links">
+        <li><a href="forntp.html">Home</a></li>
+        
+        <!-- Plants Dropdown -->
+        <li class="plants-dropdown">
+            <button class="dropdown-trigger">
+                Plants 
+                <span class="dropdown-arrow">▼</span>
+            </button>
+            
+            <div class="dropdown-menu">
+                <!-- Header Section -->
+                <div class="dropdown-header">
+                    <h3 class="dropdown-title">
+                        <i class="fas fa-leaf"></i>
+                        Plant Categories
+                    </h3>
+                    <p class="dropdown-subtitle">Browse our beautiful collection of plants</p>
+                </div>
+                
+                <!-- Categories Grid -->
+                <div class="dropdown-grid">
+                    <!-- Flower Plants -->
+                    <div class="dropdown-category-card">
+                        <div class="category-image" style="background-image: url('flower.jpg');"></div>
+                        <div class="category-info">
+                            <h4>Flower Plants</h4>
+                            <p>Rose, Lily, Tulip & more</p>
+                            <span class="category-count">42 plants</span>
+                            <a href="flower1.html" class="view-collection-btn small-btn">
+                                <i class="fas fa-arrow-right"></i>
+                                View Collection
+                            </a>
+                        </div>
+                        <div class="category-arrow">→</div>
+                    </div>
+                    
+                    <!-- Fruit Plants -->
+                    <div class="dropdown-category-card">
+                        <div class="category-image" style="background-image: url('fruits.jpg');"></div>
+                        <div class="category-info">
+                            <h4>Fruit Plants</h4>
+                            <p>Mango, Guava, Lemon</p>
+                            <span class="category-count">28 plants</span>
+                            <a href="fruit1.html" class="view-collection-btn small-btn">
+                                <i class="fas fa-arrow-right"></i>
+                                View Collection
+                            </a>
+                        </div>
+                        <div class="category-arrow">→</div>
+                    </div>
+                    
+                    <!-- Seeds -->
+                    <div class="dropdown-category-card">
+                        <div class="category-image" style="background-image: url('seed.jpg');"></div>
+                        <div class="category-info">
+                            <h4>Seeds</h4>
+                            <p>Vegetable & Flower seeds</p>
+                            <span class="category-count">65 items</span>
+                            <a href="seed1.html" class="view-collection-btn small-btn">
+                                <i class="fas fa-arrow-right"></i>
+                                View Collection
+                            </a>
+                        </div>
+                        <div class="category-arrow">→</div>
+                    </div>
+                    
+                    <!-- Indoor Plants -->
+                    <div class="dropdown-category-card">
+                        <div class="category-image" style="background-image: url('i7.jpeg');"></div>
+                        <div class="category-info">
+                            <h4>Indoor Plants</h4>
+                            <p>Snake plant, Money plant</p>
+                            <span class="category-count">35 plants</span>
+                            <a href="indoor1.html" class="view-collection-btn small-btn">
+                                <i class="fas fa-arrow-right"></i>
+                                View Collection
+                            </a>
+                        </div>
+                        <div class="category-arrow">→</div>
+                    </div>
+                </div>
+            </div>
+        </li>
+        
+        <li><a href="review.html">Reviews</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+    
+    <div class="cart-container">
+        <div class="cart" id="cart-icon">
+            🛒 <span class="cart-count">0</span>
+        </div>
+    </div>
+</nav>
+
+<!-- Cart Header -->
+<section class="cart-header-section" id="cart-header">
+    <div class="cart-header-content">
+        <h1>Your Shopping Cart</h1>
+        <p>Review your green companions and proceed to checkout</p>
+    </div>
+</section>
+
+<!-- Plants Section -->
+<section class="plants-section" id="plants-section" style="display: none;">
+    <h2 class="section-title">Our Green Collection</h2>
+    <div class="plants-grid">
+      
+</section>
+
+<!-- Cart Layout -->
+<div class="container" id="cart-container">
+    <div class="cart-layout">
+        <!-- Cart Items -->
+        <div class="cart-items-container" id="cart-items-container">
+            <h2 class="cart-section-title">
+                <i class="fas fa-seedling"></i>
+                Your Green Collection (<span id="cart-item-count">0</span>)
+            </h2>
+            
+            <div id="cart-items-list">
+                <!-- Cart items will be dynamically added here -->
+            </div>
+            
+            <!-- Cart Actions -->
+            <div class="cart-actions">
+                <a href="forntp.html" class="btn btn-outline" id="continue-shopping-btn">
+                    <i class="fas fa-arrow-left"></i> Continue Shopping
+                </a>
+                <button class="btn btn-outline" id="clear-cart">
+                    <i class="fas fa-trash-alt"></i> Clear Cart
+                </button>
+            </div>
+        </div>
+        
+        <!-- Order Summary -->
+        <div class="order-summary">
+            <h2><i class="fas fa-receipt"></i> Order Summary</h2>
+            
+            <div class="summary-row">
+                <span>Subtotal (<span id="summary-item-count">0</span> items)</span>
+                <span>৳<span id="subtotal">0</span></span>
+            </div>
+            
+            <div class="summary-row">
+                <span>Delivery Charge</span>
+                <span>৳<span id="delivery-charge">120</span></span>
+            </div>
+            
+            <div class="summary-row">
+                <span>Service Charge</span>
+                <span>৳<span id="service-charge">50</span></span>
+            </div>
+            
+            <div class="summary-row total">
+                <span>Total Amount</span>
+                <span>৳<span id="total-amount">0</span></span>
+            </div>
+            
+          <button class="btn btn-primary checkout-btn" id="checkout-btn" onclick="window.location.href='confirm.html'">
+    <i class="fas fa-lock"></i> Proceed to Checkout
+</button>
+        </div>
+    </div>
+</div>
+
+<!-- Footer - EXACT same as seed1 page -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-box">
+            <h3>PlantBazar</h3>
+            <p>Your trusted online plant shop. Grow green, live healthy & spread nature's beauty in your home.</p>
+            <div class="social-icons">
+                <a href="https://www.facebook.com" target="_blank" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com" target="_blank" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.youtube.com" target="_blank" class="social-link"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="forntp.html">Home</a></li>
+                <li><a href="flower1.html">Flower Plants</a></li>
+                <li><a href="fruit1.html">Fruit Plants</a></li>
+                <li><a href="seed1.html">Seed Plants</a></li>
+                <li><a href="indoor1.html">Indoor Plants</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-box">
+            <h3>Contact Info</h3>
+            <p>📍 Dhaka, Bangladesh</p>
+            <p>📞 +880 1234-567890</p>
+            <p>📧 plantbazar@gmail.com</p>
+        </div>
+        
+        <div class="footer-box">
+            <h3>Newsletter</h3>
+            <p>Subscribe for plant care tips & exclusive offers</p>
+            <input type="email" placeholder="Your email" id="newsletterEmail" style="padding:8px; border:none; border-radius:5px; margin-top:8px; width:100%; font-size:0.9rem;">
+            <button onclick="subscribeNewsletter()" style="margin-top:8px; padding:8px 16px; background:#4caf50; color:white; border:none; border-radius:5px; cursor:pointer; font-size:0.9rem;">Subscribe</button>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>© 2026 PlantBazar • Grow Green, Live Green • All rights reserved</p>
+    </div>
+</footer>
+
+<!-- JavaScript -->
+<script>
+    // Sample plant data
+    const plantsData = {
+        1: {
+            name: "Monstera Deliciosa",
+            description: "Large Swiss cheese plant with beautiful fenestrations.",
+            price: 3499,
+            image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+            tags: ["Indoor", "Low Light"]
+        },
+        2: {
+            name: "Snake Plant",
+            description: "Excellent air purifier, very low maintenance.",
+            price: 2499,
+            image: "https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+            tags: ["Air Purifier", "Low Light"]
+        },
+        3: {
+            name: "Peace Lily",
+            description: "Beautiful flowering plant, removes toxins from air.",
+            price: 1999,
+            image: "https://images.unsplash.com/photo-1485955900006-10f4d324d411?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+            tags: ["Flowering", "Air Purifier"]
+        },
+        4: {
+            name: "Fiddle Leaf Fig",
+            description: "Trendy indoor tree with large, glossy leaves.",
+            price: 4999,
+            image: "https://images.unsplash.com/photo-1485955900006-10f4d324d411?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60",
+            tags: ["Indoor", "Statement Piece"]
+        },
+        5: {
+            name: "Spider Plant",
+            description: "Easy to grow, produces baby spider plants.",
+            price: 1299,
+            image: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+            tags: ["Beginner Friendly", "Air Purifier"]
+        },
+        6: {
+            name: "Aloe Vera",
+            description: "Medicinal plant, great for sunburns and skincare.",
+            price: 899,
+            image: "https://images.unsplash.com/photo-1520412099551-62b6bafeb5bb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+            tags: ["Medicinal", "Low Maintenance"]
+        }
+    };
+
+    // Cart state
+    let cart = JSON.parse(localStorage.getItem('plantbazar_cart')) || [];
+
+    // DOM elements
+    const cartCount = document.querySelector('.cart-count');
+    const cartItemsList = document.getElementById('cart-items-list');
+    const cartItemCount = document.getElementById('cart-item-count');
+    const summaryItemCount = document.getElementById('summary-item-count');
+    const subtotalEl = document.getElementById('subtotal');
+    const totalAmountEl = document.getElementById('total-amount');
+    const plantsSection = document.getElementById('plants-section');
+    const cartContainer = document.getElementById('cart-container');
+    const cartHeader = document.getElementById('cart-header');
+
+    // Initialize
+    function init() {
+        updateCartUI();
+        setupEventListeners();
+    }
+
+    // Setup event listeners
+    function setupEventListeners() {
+        // Add to cart buttons
+        document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const plantId = parseInt(e.target.closest('.add-to-cart-btn').dataset.id);
+                addToCart(plantId);
+                
+                // Add animation effect
+                const btn = e.target.closest('.add-to-cart-btn');
+                btn.classList.add('added');
+                setTimeout(() => btn.classList.remove('added'), 500);
+            });
+        });
+
+        // Navigation buttons
+        document.getElementById('view-plants-btn').addEventListener('click', showPlantsSection);
+        document.getElementById('view-cart-btn').addEventListener('click', showCartSection);
+        document.getElementById('continue-shopping-btn').addEventListener('click', showPlantsSection);
+        document.getElementById('footer-plants-btn')?.addEventListener('click', showPlantsSection);
+        document.getElementById('footer-home-btn')?.addEventListener('click', showPlantsSection);
+
+        // Clear cart button
+        document.getElementById('clear-cart').addEventListener('click', clearCart);
+
+        // Checkout button
+        document.getElementById('checkout-btn').addEventListener('click', checkout);
+
+        // Cart icon click
+        document.getElementById('cart-icon').addEventListener('click', showCartSection);
+    }
+
+    // Add item to cart
+    function addToCart(plantId) {
+        const plant = plantsData[plantId];
+        
+        // Check if already in cart
+        const existingItem = cart.find(item => item.id === plantId);
+        
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            cart.push({
+                id: plantId,
+                name: plant.name,
+                price: plant.price,
+                image: plant.image,
+                tags: plant.tags,
+                quantity: 1
+            });
+        }
+        
+        // Save to localStorage
+        saveCart();
+        updateCartUI();
+        
+        // Show success message
+        showNotification(`${plant.name} added to cart!`);
+    }
+
+    // Remove item from cart
+    function removeFromCart(plantId) {
+        cart = cart.filter(item => item.id !== plantId);
+        saveCart();
+        updateCartUI();
+        showNotification('Item removed from cart');
+    }
+
+    // Update quantity
+    function updateQuantity(plantId, newQuantity) {
+        const item = cart.find(item => item.id === plantId);
+        if (item) {
+            item.quantity = parseInt(newQuantity);
+            if (item.quantity < 1) {
+                removeFromCart(plantId);
+            } else {
+                saveCart();
+                updateCartUI();
+            }
+        }
+    }
+
+    // Clear cart
+    function clearCart() {
+        if (cart.length === 0) return;
+        
+        if (confirm('Are you sure you want to clear your cart?')) {
+            cart = [];
+            saveCart();
+            updateCartUI();
+            showNotification('Cart cleared');
+        }
+    }
+
+    // Checkout function
+    function checkout() {
+        if (cart.length === 0) {
+            alert('Your cart is empty! Add some plants first.');
+            return;
+        }
+        
+        const checkoutBtn = document.getElementById('checkout-btn');
+        checkoutBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+        checkoutBtn.disabled = true;
+        
+        setTimeout(() => {
+            alert('Checkout successful! Your order has been placed.');
+            checkoutBtn.innerHTML = '<i class="fas fa-check"></i> Order Placed';
+            
+            // Clear cart after successful checkout
+            setTimeout(() => {
+                cart = [];
+                saveCart();
+                updateCartUI();
+                checkoutBtn.innerHTML = '<i class="fas fa-lock"></i> Proceed to Checkout';
+                checkoutBtn.disabled = false;
+            }, 2000);
+        }, 2000);
+    }
+
+    // Save cart to localStorage
+    function saveCart() {
+        localStorage.setItem('plantbazar_cart', JSON.stringify(cart));
+    }
+
+    // Update cart UI
+    function updateCartUI() {
+        // Update cart count
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        cartCount.textContent = totalItems;
+        cartItemCount.textContent = totalItems;
+        summaryItemCount.textContent = totalItems;
+
+        // Calculate subtotal
+        const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        subtotalEl.textContent = subtotal.toLocaleString();
+        
+        // Calculate total
+        const deliveryCharge = 120;
+        const serviceCharge = 50;
+        const total = subtotal + deliveryCharge + serviceCharge;
+        totalAmountEl.textContent = total.toLocaleString();
+
+        // Update cart items list
+        renderCartItems();
+    }
+
+    // Render cart items
+    function renderCartItems() {
+        if (cart.length === 0) {
+            cartItemsList.innerHTML = `
+                <div class="empty-cart-message">
+                    <h3>Your cart is empty</h3>
+                    <p>Add some plants to brighten up your space!</p>
+                    <button class="btn btn-primary" id="browse-plants-btn">
+                        <i class="fas fa-seedling"></i> Browse Plants
+                    </button>
+                </div>
+            `;
+            
+            // Add event listener to browse plants button
+            setTimeout(() => {
+                const browseBtn = document.getElementById('browse-plants-btn');
+                if (browseBtn) {
+                    browseBtn.addEventListener('click', showPlantsSection);
+                }
+            }, 100);
+            return;
+        }
+
+        cartItemsList.innerHTML = cart.map(item => `
+            <div class="cart-item" data-id="${item.id}">
+                <div class="item-info">
+                    <div class="item-image">
+                        <img src="${item.image}" alt="${item.name}">
+                    </div>
+                    <div class="item-details">
+                        <h3>${item.name}</h3>
+                        <p>${plantsData[item.id].description}</p>
+                        <div class="item-tags">
+                            ${item.tags.map(tag => `<span class="item-tag">${tag}</span>`).join('')}
+                        </div>
+                    </div>
+                </div>
+                <div class="item-price">৳${item.price.toLocaleString()}</div>
+                <div class="quantity-control">
+                    <button class="qty-btn minus" onclick="updateQuantity(${item.id}, ${item.quantity - 1})">-</button>
+                    <input type="number" class="qty-input" value="${item.quantity}" min="1" 
+                           onchange="updateQuantity(${item.id}, this.value)">
+                    <button class="qty-btn plus" onclick="updateQuantity(${item.id}, ${item.quantity + 1})">+</button>
+                </div>
+                <div class="item-total">৳${(item.price * item.quantity).toLocaleString()}</div>
+                <button class="remove-btn" onclick="removeFromCart(${item.id})" title="Remove item">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        `).join('');
+    }
+
+    // Show plants section
+    function showPlantsSection(e) {
+        e?.preventDefault();
+        plantsSection.style.display = 'block';
+        cartContainer.style.display = 'none';
+        cartHeader.style.display = 'none';
+        
+        // Update active nav link
+        document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+        document.getElementById('view-plants-btn').classList.add('active');
+    }
+
+    // Show cart section
+    function showCartSection(e) {
+        e?.preventDefault();
+        plantsSection.style.display = 'none';
+        cartContainer.style.display = 'block';
+        cartHeader.style.display = 'block';
+        
+        // Update active nav link
+        document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+        document.getElementById('view-cart-btn').classList.add('active');
+        
+        // Update cart UI
+        updateCartUI();
+    }
+
+    // Show notification
+    function showNotification(message) {
+        // Remove existing notification
+        const existingNotification = document.querySelector('.notification');
+        if (existingNotification) {
+            existingNotification.remove();
+        }
+
+        // Create notification
+        const notification = document.createElement('div');
+        notification.className = 'notification';
+        notification.innerHTML = `
+            <div style="position: fixed; top: 20px; right: 20px; background: linear-gradient(135deg, #4caf50, #2e7d32); 
+                        color: white; padding: 1rem 1.5rem; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+                        z-index: 10000; animation: slideIn 0.3s ease;">
+                <i class="fas fa-check-circle" style="margin-right: 10px;"></i>
+                ${message}
+            </div>
+        `;
+        
+        document.body.appendChild(notification);
+        
+        // Add CSS for animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Remove notification after 3 seconds
+        setTimeout(() => {
+            notification.style.animation = 'slideOut 0.3s ease';
+            notification.style.animationFillMode = 'forwards';
+            
+            const slideOutStyle = document.createElement('style');
+            slideOutStyle.textContent = `
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(slideOutStyle);
+            
+            setTimeout(() => {
+                notification.remove();
+                style.remove();
+                slideOutStyle.remove();
+            }, 300);
+        }, 3000);
+    }
+
+    // Newsletter subscription function - exact same as seed1
+    function subscribeNewsletter() {
+        const email = document.getElementById('newsletterEmail').value;
+        if(email && email.includes('@')) {
+            alert(`📧 Thank you for subscribing with ${email}!\nYou will receive plant care tips and exclusive offers.`);
+            document.getElementById('newsletterEmail').value = '';
+        } else {
+            alert('Please enter a valid email address');
+        }
+    }
+
+    // Make functions available globally for onclick handlers
+    window.updateQuantity = updateQuantity;
+    window.removeFromCart = removeFromCart;
+    window.subscribeNewsletter = subscribeNewsletter;
+
+    // Initialize app
+    init();
+</script>
+
+</body>
+</html>

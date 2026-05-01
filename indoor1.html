@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indoor Plants | PlantBazar – Hero Transition</title>
+    <link rel="icon" type="image/x-icon" href="logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ----- COMPLETE DESIGN SYSTEM – EXACTLY LIKE FRUIT PLANTS PAGE WITH HERO SLIDER ----- */
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+        body{ 
+            background:#f5f5f5; 
+            overflow-x: hidden;
+        }
+
+        /* ===== Navbar ===== */
+        .navbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:18px 40px;
+            background:white;
+            box-shadow:0 4px 12px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo{
+            font-size:28px;
+            font-weight:700;
+            color:#2e7d32;
+            text-decoration: none;
+        }
+        .logo:hover {
+            color: #1b5e20;
+        }
+        .nav-links{
+            list-style:none;
+            display:flex;
+            gap:18px;
+            margin:auto;
+        }
+        .nav-links li{
+            position:relative;
+        }
+        .nav-links a{
+            text-decoration:none;
+            color:#2e7d32;
+            font-weight:600;
+            padding:10px 22px;
+            border:2px solid #4caf50;
+            border-radius:25px;
+            transition:0.3s;
+            box-shadow:0 0 8px rgba(76,175,80,0.4);
+            display:block;
+        }
+        .nav-links a:hover{
+            background:#4caf50;
+            color:white;
+            box-shadow:0 0 20px rgba(76,175,80,0.7);
+        }
+
+      /* Plants Dropdown Menu */
+.plants-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-trigger {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #4caf50, #2e7d32);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+.dropdown-trigger:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(76, 175, 80, 0.5);
+    background: linear-gradient(135deg, #2e7d32, #1b5e20);
+}
+
+.dropdown-arrow {
+    font-size: 0.8rem;
+    transition: transform 0.4s ease;
+}
+
+.plants-dropdown:hover .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 15px);
+    left: 50%;
+    transform: translateX(-50%) translateY(0);
+    width: 750px;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 
+        0 30px 60px rgba(0, 0, 0, 0.15),
+        0 0 0 1px rgba(255, 255, 255, 0.9),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+    z-index: 1001;
+    opacity: 0;
+    visibility: hidden;
+    transition: none; /* No transition */
+    border: 1px solid rgba(76, 175, 80, 0.2);
+    overflow: hidden;
+}
+
+.plants-dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Header Section */
+.dropdown-header {
+    text-align: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(76, 175, 80, 0.15);
+}
+
+.dropdown-title {
+    font-size: 1.6rem;
+    color: #1b5e20;
+    margin-bottom: 8px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.dropdown-subtitle {
+    font-size: 0.95rem;
+    color: #666;
+    opacity: 0.9;
+    font-weight: 500;
+}
+
+/* Categories Grid */
+.dropdown-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+/* Category Cards - No hover effect */
+.dropdown-category-card {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 255, 248, 0.98));
+    border-radius: 16px;
+    border: 1px solid rgba(76, 175, 80, 0.15);
+    text-decoration: none;
+    transition: none; /* No transition */
+    position: relative;
+    cursor: default; /* No pointer cursor */
+}
+.dropdown-category-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.category-info {
+    padding: 15px;
+    position: relative;
+}
+
+.category-info .view-collection-btn.small-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 15px;
+    background-color: #4CAF50;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+.category-info .view-collection-btn.small-btn:hover {
+    background-color: #45a049;
+}
+
+.category-info .view-collection-btn.small-btn i {
+    margin-right: 5px;
+    font-size: 12px;
+}
+
+/* Arrow স্টাইলিং */
+.category-arrow {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    font-size: 20px;
+    color: #999;
+}
+
+/* No hover effects - All green hover removed */
+.dropdown-category-card:hover {
+    /* No changes on hover */
+}
+
+/* Category Image - No hover effect */
+.category-image {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    background-size: cover;
+    background-position: center;
+    margin-right: 20px;
+    flex-shrink: 0;
+    transition: none; /* No transition */
+    border: 2px solid rgba(76, 175, 80, 0.2);
+}
+
+/* No image hover effect */
+.dropdown-category-card:hover .category-image {
+    /* No changes */
+}
+
+/* Category Info - No hover effect */
+.category-info {
+    flex: 1;
+}
+
+.category-info h4 {
+    font-size: 1.1rem;
+    color: #1b5e20;
+    margin-bottom: 6px;
+    font-weight: 700;
+    transition: none; /* No transition */
+}
+
+/* No text color change on hover */
+.dropdown-category-card:hover .category-info h4 {
+    color: #1b5e20; /* Keep original color */
+}
+
+.category-info p {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 6px;
+    opacity: 0.9;
+    transition: none; /* No transition */
+    font-weight: 500;
+}
+
+/* No opacity change on hover */
+.dropdown-category-card:hover .category-info p {
+    opacity: 0.9; /* Keep original opacity */
+}
+
+.category-count {
+    font-size: 0.8rem;
+    color: #4caf50;
+    font-weight: 700;
+    background: rgba(76, 175, 80, 0.12);
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    border: 1px solid rgba(76, 175, 80, 0.2);
+}
+
+/* Arrow Icon - Hidden by default, no hover effect */
+.category-arrow {
+    color: #4caf50;
+    font-size: 1.3rem;
+    opacity: 0; /* Hidden by default */
+    transition: none; /* No transition */
+}
+
+/* No arrow on hover */
+.dropdown-category-card:hover .category-arrow {
+    opacity: 0; /* Keep hidden */
+}
+
+/* View Collection Buttons Section */
+.dropdown-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+/* View Collection Button - Only these have hover effect */
+.view-collection-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px;
+    background: linear-gradient(135deg, #4caf50, #2e7d32);
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.3s ease; /* Transition only for these buttons */
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(76, 175, 80, 0.2);
+}
+
+/* Hover effect only on view collection buttons */
+.view-collection-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(76, 175, 80, 0.4);
+    background: linear-gradient(135deg, #2e7d32, #1b5e20);
+}
+
+.view-collection-btn i {
+    font-size: 1.1rem;
+}
+
+        /* Cart */
+        .cart-container { position:relative; }
+        .cart { font-size:1.8rem; cursor:pointer; color:#1b5e20; position:relative; transition:all 0.3s; padding:8px; border-radius:50%; text-decoration:none; }
+        .cart:hover { transform:scale(1.1); animation:neonGlow 1.5s infinite alternate; box-shadow:0 0 20px rgba(76,175,80,0.4); background:rgba(76,175,80,0.1); }
+        @keyframes neonGlow {
+            0% { box-shadow:0 0 10px rgba(76,175,80,0.3),0 0 20px rgba(76,175,80,0.2), inset 0 0 10px rgba(76,175,80,0.1); text-shadow:0 0 5px rgba(76,175,80,0.5); }
+            100% { box-shadow:0 0 15px rgba(76,175,80,0.6),0 0 30px rgba(76,175,80,0.4),0 0 45px rgba(76,175,80,0.3), inset 0 0 15px rgba(76,175,80,0.2); text-shadow:0 0 10px rgba(76,175,80,0.8),0 0 20px rgba(76,175,80,0.6); }
+        }
+        .cart-count { position:absolute; top:-5px; right:-5px; background:linear-gradient(135deg,#ff4757,#ff3838); color:white; font-size:0.75rem; padding:0.2rem 0.5rem; border-radius:50%; font-weight:600; min-width:20px; text-align:center; box-shadow:0 2px 8px rgba(255,71,87,0.3); }
+
+        /* ===== HERO – SMOOTH CSS KEYFRAMES SLIDER (exactly like fruit plants page) ===== */
+        .hero {
+            height: 70vh;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 2.5rem;
+            background-size: cover;
+            background-position: center;
+            animation: heroSlider 15s infinite ease-in-out; /* smooth transition like fruit page */
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.45) 50%, rgba(0,0,0,0.25) 100%);
+            z-index: 1;
+        }
+        .hero > * { position: relative; z-index: 2; }
+
+        /* INDOOR PLANTS HERO SLIDER – 6 fresh indoor backgrounds */
+        @keyframes heroSlider {
+            0%, 15% {
+                background-image: url('indor.jpg?auto=compress&cs=tinysrgb&w=1600');
+            }
+            20%, 35% {
+                background-image: url('picture.jfif?auto=compress&cs=tinysrgb&w=1600');
+            }
+            40%, 55% {
+                background-image: url('picture6.jpg?auto=compress&cs=tinysrgb&w=1600');
+            }
+            60%, 75% {
+                background-image: url('i14.webp?auto=compress&cs=tinysrgb&w=1600');
+            }
+            80%, 95% {
+                background-image: url('i4.jpeg?auto=compress&cs=tinysrgb&w=1600');
+            }
+            100% {
+                background-image: url('i1.jpeg?auto=compress&cs=tinysrgb&w=1600');
+            }
+        }
+
+        .hero h1 {
+            font-size: 50px;
+            font-weight: 700;
+            line-height: 1.2;
+            max-width: 800px;
+            text-shadow: 3px 3px 12px rgba(0,0,0,0.7);
+            background: linear-gradient(to right, #ffffff, #e8f5e9);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: textGlow 3s ease-in-out infinite alternate;
+            margin-bottom: 1.5rem;
+        }
+        @keyframes textGlow {
+            0% { text-shadow: 3px 3px 12px rgba(0,0,0,0.7); }
+            100% { text-shadow: 3px 3px 20px rgba(76,175,80,0.4), 0 0 30px rgba(76,175,80,0.3); }
+        }
+        .hero p {
+            margin: 1rem 0 2rem;
+            font-size: 20px;
+            opacity: 0.95;
+            max-width: 600px;
+            background: rgba(0,0,0,0.4);
+            padding: 12px 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+            border-left: 4px solid #4caf50;
+            line-height: 1.6;
+        }
+
+        /* ===== Products Section ===== */
+        .products{
+            padding:60px 40px;
+        }
+        .products h2{
+            text-align:center; color:#2e7d32; font-size:34px; margin-bottom:40px; font-weight:800;
+        }
+        .product-box{
+            display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:30px;
+        }
+        .product-card{
+            background:white; border-radius:18px; text-align:center; padding:20px; transition:0.4s; box-shadow:0 0 10px rgba(76,175,80,0.25); cursor:pointer;
+            border:2px solid rgba(76,175,80,0.1); display:flex; flex-direction:column; justify-content:space-between; height:100%;
+        }
+        .product-card:hover{
+            transform:translateY(-10px) scale(1.04); box-shadow:0 0 10px rgba(76,175,80,0.6),0 0 20px rgba(76,175,80,0.5),0 0 40px rgba(76,175,80,0.4); border-color:rgba(76,175,80,0.3);
+        }
+        .product-card img{
+            width:100%; height:200px; object-fit:cover; border-radius:15px;
+        }
+        .product-card h3{
+            margin:15px 0 8px; color:#2e7d32; font-weight:700; font-size:1.2rem;
+        }
+        .product-card p{
+            font-size:14px; margin-bottom:10px; font-weight:600; color:#666;
+        }
+        .price{
+            font-size:20px; font-weight:800; color:#388e3c; margin-bottom:12px;
+        }
+        .product-card .product-button {
+            padding:12px 22px; border:none; background:#4caf50; color:white; border-radius:25px; cursor:pointer; transition:0.3s;
+            box-shadow:0 0 12px rgba(76,175,80,0.6); font-weight:600; width:100%; margin-top:8px; font-size:15px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; gap:8px;
+        }
+        .product-card .product-button:hover{
+            background:#2e7d32; transform: translateY(-3px); box-shadow:0 8px 20px rgba(76,175,80,0.5);
+        }
+        .product-card .product-button::before {
+            content:''; position:absolute; top:0; left:-100%; width:100%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent); transition:left 0.6s;
+        }
+        .product-card .product-button:hover::before { left:100%; }
+        .product-card.out-stock .product-button { background:#ff9800; box-shadow:0 0 12px rgba(255,152,0,0.6); }
+        .product-card.out-stock .product-button:hover { background:#f57c00; }
+
+        .stock-status {
+            font-size:14px; font-weight:600; padding:6px 12px; border-radius:20px; margin-bottom:12px; display:inline-block;
+        }
+        .in-stock { background:rgba(76,175,80,0.15); color:#2e7d32; border:1px solid rgba(76,175,80,0.3); }
+        .out-of-stock { background:rgba(255,152,0,0.15); color:#f57c00; border:1px solid rgba(255,152,0,0.3); }
+
+        /* ===== Modal ===== */
+        .modal{
+            position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); display:none; justify-content:center; align-items:center; z-index:1000;
+        }
+        .modal-content{
+            background:white; width:850px; max-width:95%; border-radius:20px; display:flex; overflow:hidden; animation:zoom .3s ease; position:relative; border:2px solid #4caf50; max-height:90vh; overflow-y:auto;
+        }
+        @keyframes zoom{
+            from{ transform:scale(.8); opacity:0; } to{ transform:scale(1); opacity:1; }
+        }
+        .modal img{ width:45%; object-fit:cover; height:450px; }
+        .modal-details{ padding:30px; width:55%; }
+        .modal-details h2{ color:#2e7d32; font-weight:800; font-size:1.8rem; margin-bottom:15px; }
+        .modal-price{ font-size:26px; font-weight:800; margin:10px 0; color:#388e3c; }
+        .desc{
+            font-size:15px; line-height:1.7; margin:20px 0; font-weight:500; color:#444; padding:15px; background:#f8fff8; border-radius:10px; border-left:4px solid #4caf50;
+        }
+        .details-section { margin:20px 0; }
+        .details-title { font-size:1.1rem; color:#1b5e20; margin-bottom:10px; font-weight:700; }
+        .details-list { list-style:none; padding-left:15px; }
+        .details-list li { margin-bottom:8px; font-size:14px; color:#555; position:relative; padding-left:20px; }
+        .details-list li:before { content:"✓"; position:absolute; left:0; color:#4caf50; font-weight:bold; }
+        .qty-box{ display:flex; align-items:center; gap:10px; margin:25px 0; }
+        .qty-box button{ width:36px; height:36px; border:none; border-radius:50%; font-size:18px; cursor:pointer; background:#4caf50; color:white; font-weight:600; transition:0.3s; }
+        .qty-box button:hover { background:#2e7d32; }
+        .qty-box input{ width:60px; text-align:center; padding:8px; border:2px solid #4caf50; border-radius:8px; font-weight:600; font-size:16px; }
+        .modal-buttons { display:flex; gap:15px; margin-top:20px; }
+        .add-cart{ width:50%; padding:14px; border:none; border-radius:30px; background:#2e7d32; color:white; font-size:16px; cursor:pointer; font-weight:600; transition:all 0.3s; }
+        .add-cart:hover{ background:#1b5e20; transform:translateY(-2px); }
+        .buy-now-modal { width:50%; padding:14px; border:2px solid #388e3c; background:white; color:#388e3c; border-radius:30px; font-size:16px; cursor:pointer; font-weight:600; transition:all 0.3s; }
+        .buy-now-modal:hover { background:#388e3c; color:white; transform:translateY(-2px); }
+        .close{ position:absolute; top:15px; right:20px; font-size:26px; cursor:pointer; color:#555; font-weight:bold; transition:.3s; z-index:10; }
+        .close:hover{ color:#2e7d32; }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: linear-gradient(135deg, #1b5e20, #2e7d32); color: white; padding: 3rem 2rem 1.5rem; margin-top: 4rem;
+        }
+        .footer-container {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 1100px; margin: 0 auto;
+        }
+        .footer-box h3 {
+            font-size: 1.2rem; margin-bottom: 1.2rem; color: #c8e6c9; position: relative; padding-bottom: 0.6rem;
+        }
+        .footer-box h3::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background: #81c784; border-radius: 2px;
+        }
+        .footer-box p, .footer-box a { color: #e8f5e9; line-height: 1.6; font-size: 0.85rem; text-decoration:none; }
+        .footer-box ul { list-style: none; }
+        .footer-box ul li { margin-bottom: 0.6rem; }
+        .footer-box ul li a:hover { color: #81c784; padding-left: 5px; }
+        .social-icons { display: flex; gap: 0.8rem; margin-top: 1.2rem; }
+        .social-link { background: rgba(255,255,255,0.1); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s; font-size: 1.2rem; text-decoration: none; color: white; }
+        .social-link:hover { transform: translateY(-5px) scale(1.1); }
+        .footer-bottom { text-align: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.8rem; color: #c8e6c9; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .navbar { padding: 1rem 2rem; } .nav-links { flex-wrap: wrap; justify-content: center; } .hero { height:60vh; }
+            .hero h1 { font-size:2.5rem; } .modal-content { flex-direction: column; width:90%; } .modal img { width:100%; height:300px; } .modal-details { width:100%; padding:20px; }
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size:2rem; } .products { padding:2.5rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <a href="#" class="logo">🌿 PlantBazar</a>
+        <ul class="nav-links">
+            <li><a href="forntp.html">Home</a></li>
+                   <!-- Beautiful Plant Dropdown -->
+        <li class="plants-dropdown">
+            <button class="dropdown-trigger">
+                
+                Plants 
+                <span class="dropdown-arrow">▼</span>
+            </button>
+            
+            <div class="dropdown-menu">
+                <!-- Header Section -->
+                <div class="dropdown-header">
+                    <h3 class="dropdown-title">
+                        <i class="fas fa-leaf"></i>
+                        Plant Categories
+                    </h3>
+                    <p class="dropdown-subtitle">Browse our beautiful collection of plants</p>
+                </div>
+                
+           <!-- Categories Grid -->
+<div class="dropdown-grid">
+    <!-- Flower Plants -->
+    <div class="dropdown-category-card">
+        <div class="category-image" style="background-image: url('flower.jpg?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80');"></div>
+        <div class="category-info">
+            <h4>Flower Plants</h4>
+            <p>Rose, Lily, Tulip & more</p>
+            <span class="category-count">42 plants</span>
+            <!-- View Button Added Here -->
+            <a href="flower1.html" class="view-collection-btn small-btn">
+                <i class="fas fa-arrow-right"></i>
+                View Collection
+            </a>
+        </div>
+        <div class="category-arrow">→</div>
+    </div>
+    
+    <!-- Fruit Plants -->
+    <div class="dropdown-category-card">
+        <div class="category-image" style="background-image: url('fruits.jpg?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80');"></div>
+        <div class="category-info">
+            <h4>Fruit Plants</h4>
+            <p>Mango, Guava, Lemon</p>
+            <span class="category-count">28 plants</span>
+            <!-- View Button Added Here -->
+            <a href="fruit1.html" class="view-collection-btn small-btn">
+                <i class="fas fa-arrow-right"></i>
+                View Collection
+            </a>
+        </div>
+        <div class="category-arrow">→</div>
+    </div>
+    
+    <!-- Seeds -->
+    <div class="dropdown-category-card">
+        <div class="category-image" style="background-image: url('seed.jpg?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80');"></div>
+        <div class="category-info">
+            <h4>Seeds</h4>
+            <p>Vegetable & Flower seeds</p>
+            <span class="category-count">65 items</span>
+            <!-- View Button Added Here -->
+            <a href="seed1.html" class="view-collection-btn small-btn">
+                <i class="fas fa-arrow-right"></i>
+                View Collection
+            </a>
+        </div>
+        <div class="category-arrow">→</div>
+    </div>
+    
+    <!-- Indoor Plants -->
+    <div class="dropdown-category-card">
+        <div class="category-image" style="background-image: url('i7.jpeg?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80');"></div>
+        <div class="category-info">
+            <h4>Indoor Plants</h4>
+            <p>Snake plant, Money plant</p>
+            <span class="category-count">35 plants</span>
+            <!-- View Button Added Here -->
+            <a href="indoor1.html" class="view-collection-btn small-btn">
+                <i class="fas fa-arrow-right"></i>
+                View Collection
+            </a>
+        </div>
+        <div class="category-arrow">→</div>
+    </div>
+</div>
+           
+            <li><a href="review.html">Review</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+    
+    <div class="cart-container">
+        <a href="cart.html" class="cart">🛒 <span class="cart-count">0</span></a>
+    </div>
+    </nav>
+
+    <!-- ===== HERO – WITH SMOOTH KEYFRAME SLIDER (exact fruit page style) ===== -->
+    <section class="hero">
+        <h1>Indoor Plants Collection</h1>
+        <p>Transform your home into a green oasis. Air-purifying, easy-care & beautiful indoor plants.</p>
+    </section>
+
+    <!-- ===== PRODUCTS - Indoor Plants (10+ including premium) ===== -->
+    <section class="products">
+        <h2>🌱 Our Indoor Plants</h2>
+        <div class="product-box">
+
+            <!-- 1. Snake Plant -->
+            <div class="product-card">
+                <img src="i11.jpeg" alt="Snake Plant">
+                <h3>Snake Plant <br><small>(মাতৃগাছ)</small></h3>
+                <p>অক্সিজেন বৃদ্ধিকারক, নিম্ন আলোতে টিকে</p>
+                <div class="stock-status in-stock">In Stock</div>
+                <div class="price">৳ 690</div>
+                <button class="product-button" onclick="quickViewAndBuy('Snake Plant (মাতৃগাছ)', 690, 'i11.jpeg')">Quick View</button>
+                <button class="product-button" onclick="window.location.href='confirm.html?product=Snake+Plant&price=690'">Buy Now</button>
+            </div>
+            <!-- 2. Money Plant -->
+            <div class="product-card">
+                <img src="i4.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Money Plant">
+                <h3>Money Plant <br><small>(মানি প্ল্যান্ট)</small></h3>
+                <p>ভাগ্যবর্ধক, সহজ লতানো উদ্ভিদ</p>
+                <div class="stock-status in-stock">In Stock</div>
+                <div class="price">৳ 390</div>
+                <button class="product-button" onclick="quickViewAndBuy('Money Plant (মানি প্ল্যান্ট)', 390, 'i4.jpeg?auto=compress&cs=tinysrgb&w=600')">Quick View</button>
+                <button class="product-button" onclick="window.location.href='confirm.html?product=Money+Plant&price=390'">Buy Now</button>
+            </div>
+            <!-- 3. Monstera Deliciosa (new premium) -->
+            <div class="product-card">
+                <img src="i14.webp?auto=compress&cs=tinysrgb&w=600" alt="Monstera">
+                <h3>Monstera Deliciosa <br><small>(মনস্টেরা / চিড়ে পাতা)</small></h3>
+                <p>বড় ছিদ্রযুক্ত পাতা, ইনডোর ডেকরের রানী</p>
+                <div class="stock-status in-stock">In Stock</div>
+                <div class="price">৳ 990</div>
+                <button class="product-button" onclick="quickViewAndBuy('Monstera Deliciosa (মনস্টেরা)', 990, 'i14.webp?auto=compress&cs=tinysrgb&w=600')">Quick View</button>
+                <button class="product-button" onclick="window.location.href='confirm.html?product=Monstera+Deliciosa&price=990'">Buy Now</button>
+            </div>
+            <!-- 4. Areca Palm -->
+            <div class="product-card">
+                <img src="i13.jpg?auto=compress&cs=tinysrgb&w=600" alt="Areca Palm">
+                <h3>Areca Palm <br><small>(অ্যারিকা পাম)</small></h3>
+                <p>ইনডোর পাম, আর্দ্রতা নিয়ন্ত্রক</p>
+                <div class="stock-status in-stock">In Stock</div>
+                <div class="price">৳ 890</div>
+                <button class="product-button" onclick="quickViewAndBuy('Areca Palm (অ্যারিকা পাম)', 890, 'i13.jpg?auto=compress&cs=tinysrgb&w=600')">Quick View</button>
+                <button class="product-button" onclick="window.location.href='confirm.html?product=Areca+Palm&price=890'">Buy Now</button>
+            </div>
+            <!-- 5. Spider Plant -->
+            <div class="product-card">
+                <img src="i7.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Spider Plant">
+                <h3>Spider Plant <br><small>(স্পাইডার প্ল্যান্ট)</small></h3>
+                <p>ঝুলন্ত টবের জন্য আদর্শ, টক্সিন অপসারণ</p>
+                <div class="stock-status in-stock">In Stock</div>
+                <div class="price">৳ 480</div>
+                <button class="product-button" onclick="quickViewAndBuy('Spider Plant (স্পাইডার প্ল্যান্ট)', 480, 'i7.jpeg?auto=compress&cs=tinysrgb&w=600')">Quick View</button>
+                <button class="product-button" onclick="window.location.href='confirm.html?product=Spider+Plant&price=480'">Buy Now</button>
+            </div>
+            <!-- 6. Aloe Vera -->
+            <div class="product-card">
+                <img src="al.jpg?auto=compress&cs=tinysrgb&w=600" alt="Aloe Vera">
+                <h3>Aloe Vera <br><small>(এলোভেরা)</small></h3>
+                <p>ঔষধি গাছ, ত্বকের যত্নে</p>
+                <div class="stock-status in-stock">In Stock</div>
+                <div class="price">৳ 420</div>
+                <button class="product-button" onclick="quickViewAndBuy('Aloe Vera (এলোভেরা)', 420, 'al.jpg?auto=compress&cs=tinysrgb&w=600')">Quick View</button>
+                <button class="product-button" onclick="window.location.href='confirm.html?product=Aloe+Vera&price=420'">Buy Now</button>
+            </div>
+            <!-- 7. Rubber Plant -->
+            <div class="product-card">
+                <img src="i15.jfif?auto=compress&cs=tinysrgb&w=600" alt="Rubber Plant">
+                <h3>Rubber Plant <br><small>(রাবার প্ল্যান্ট)</small></h3>
+                <p>বড় পাতা, ন্যূনতম যত্ন</p>
+                <div class="stock-status in-stock">In Stock</div>
+                <div class="price">৳ 720</div>
+                <button class="product-button" onclick="quickViewAndBuy('Rubber Plant (রাবার প্ল্যান্ট)', 720, 'i15.jfif?auto=compress&cs=tinysrgb&w=600')">Quick View</button>
+                <button class="product-button" onclick="window.location.href='confirm.html?product=Rubber+Plant&price=720'">Buy Now</button>
+            </div>
+            <!-- 8. ZZ Plant -->
+            <div class="product-card">
+                <img src="i16.jpg?auto=compress&cs=tinysrgb&w=600" alt="ZZ Plant">
+                <h3>ZZ Plant <br><small>(জেডজেড)</small></h3>
+                <p>চকচকে পাতা, কম আলো ও পানি</p>
+                <div class="stock-status in-stock">In Stock</div>
+                <div class="price">৳ 650</div>
+                <button class="product-button" onclick="quickViewAndBuy('ZZ Plant (জেডজেড)', 650, 'i16.jpg?auto=compress&cs=tinysrgb&w=600')">Quick View</button>
+                <button class="product-button" onclick="window.location.href='confirm.html?product=ZZ+Plant&price=650'">Buy Now</button>
+            </div>
+            <!-- 9. Dracaena Marginata (new) -->
+            <div class="product-card">
+                <img src="i2.jfif?auto=compress&cs=tinysrgb&w=600" alt="Dracaena">
+                <h3>Dracaena Marginata <br><small>(ড্রাকেনা / লাল প্রান্ত)</small></h3>
+                <p>লাল ধারযুক্ত সরু পাতা, উঁচু গঠন</p>
+                <div class="stock-status in-stock">In Stock</div>
+                <div class="price">৳ 1,150</div>
+                <button class="product-button" onclick="quickViewAndBuy('Dracaena Marginata (ড্রাকেনা)', 1150, 'i2.jfif?auto=compress&cs=tinysrgb&w=600')">Quick View</button>
+                <button class="product-button" onclick="window.location.href='confirm.html?product=Dracaena+Marginata&price=1150'">Buy Now</button>
+            </div>
+            <!-- 10. Chinese Evergreen (out of stock) -->
+            <div class="product-card out-stock">
+                <img src="i5.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Chinese Evergreen">
+                <h3>Chinese Evergreen <br><small>(চাইনিজ এভারগ্রিন)</small></h3>
+                <p>রঙিন পাতা, কম রক্ষণাবেক্ষণ</p>
+                <div class="stock-status out-of-stock">Out of Stock</div>
+                <div class="price">৳ 730</div>
+                <button class="product-button" onclick="quickViewAndBuy('Chinese Evergreen (চাইনিজ এভারগ্রিন)', 730, 'i5.jpeg?auto=compress&cs=tinysrgb&w=600')">Pre-Order</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MODAL ===== -->
+    <div class="modal" id="modal" onclick="outsideClose(event)">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">×</span>
+            <img id="modal-img" src="">
+            <div class="modal-details">
+                <h2 id="modal-name"></h2>
+                <div class="modal-price" id="modal-price"></div>
+                <div class="stock-status" id="modal-stock"></div>
+                <p class="desc" id="modal-desc"></p>
+                <div class="details-section">
+                    <div class="details-title">Features:</div>
+                    <ul class="details-list" id="modal-features"></ul>
+                </div>
+                <div class="qty-box">
+                    <button onclick="qty(-1)">-</button>
+                    <input type="number" id="q" value="1" min="1">
+                    <button onclick="qty(1)">+</button>
+                </div>
+                <div class="modal-buttons">
+                    <button class="add-cart" id="add-cart-btn" onclick="handleAddToCart()">Add to Cart</button>
+                    <button class="buy-now-modal" id="buy-now-modal-btn" onclick="handleBuyNow()">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-box">
+                <h3>PlantBazar</h3>
+                <p>Your trusted online plant shop. Grow green, live healthy & spread nature's beauty in your home.</p>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com" target="_blank" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com" target="_blank" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.youtube.com" target="_blank" class="social-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-box">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="forntp.html">Home</a></li>
+                    <li><a href="plant.html">Flower Plants</a></li>
+                    <li><a href="fruit-plants.html">Fruit Plants</a></li>
+                    <li><a href="indoor-plants.html">Indoor Plants</a></li>
+                </ul>
+            </div>
+            <div class="footer-box">
+                <h3>Contact Info</h3>
+                <p>📍 Dhaka, Bangladesh</p>
+                <p>📞 +880 1234-567890</p>
+                <p>📧 plantbazar@gmail.com</p>
+            </div>
+            <div class="footer-box">
+                <h3>Newsletter</h3>
+                <p>Subscribe for plant care tips & exclusive offers</p>
+                <input type="email" placeholder="Your email" id="newsletterEmail" style="padding:8px; border:none; border-radius:5px; margin-top:8px; width:100%; font-size:0.9rem;">
+                <button onclick="subscribeNewsletter()" style="margin-top:8px; padding:8px 16px; background:#4caf50; color:white; border:none; border-radius:5px; cursor:pointer; font-size:0.9rem;">Subscribe</button>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 PlantBazar • Grow Green, Live Green • All rights reserved</p>
+        </div>
+    </footer>
+
+    <script>
+        // ----- FULL JAVASCRIPT (identical to fruit page) -----
+        let currentProduct = {};
+
+        const productFeatures = {
+            'Snake Plant (মাতৃগাছ)': ['রাতে অক্সিজেন ত্যাগ করে', 'কম আলোতে বাঁচে', 'বায়ু পরিশোধন করে', 'সহজ রক্ষণাবেক্ষণ', 'শোবার ঘরে রাখা ভালো'],
+            'Money Plant (মানি প্ল্যান্ট)': ['ভাগ্য বৃদ্ধি করে', 'লতা সহজে বাড়ে', 'জল ও মাটি দুই-ই', 'টক্সিন দূর করে', 'ছাদের জন্য উপযোগী'],
+            'Monstera Deliciosa (মনস্টেরা)': ['প্রাকৃতিক ছিদ্রযুক্ত বড় পাতা', 'বায়ু পরিশোধক', 'পরোক্ষ আলো পছন্দ করে', 'দ্রুত লতানো', 'লিভিং রুমের জন্য সেরা'],
+            'Areca Palm (অ্যারিকা পাম)': ['ইনডোর পাম', 'ঘরের আর্দ্রতা বাড়ায়', 'পোষ্য-বান্ধব', 'উচ্চতা ৬-৭ ফুট', 'পরোক্ষ আলো'],
+            'Spider Plant (স্পাইডার প্ল্যান্ট)': ['ঝুলন্ত টবের জন্য', 'ফরমালডিহাইড দূর করে', 'ছোট বাচ্চা গাছ জন্মে', 'সহজ বংশবিস্তার', 'নিম্ন তাপমাত্রা সহ্য'],
+            'Aloe Vera (এলোভেরা)': ['ঔষধি গুণ', 'পোড়া নিরাময়', 'মাংসল পাতা', 'রস হাইড্রেটিং', 'রোদ পছন্দ করে'],
+            'Rubber Plant (রাবার প্ল্যান্ট)': ['বড় চকচকে পাতা', 'উচ্চ আর্দ্রতা পছন্দ', 'পরোক্ষ আলো', 'এয়ার পিউরিফায়ার', 'স্থিতিস্থাপক'],
+            'ZZ Plant (জেডজেড)': ['চামড়ার মতো পাতা', 'খরা সহনশীল', 'নিম্ন আলো', 'কীটপতঙ্গ প্রতিরোধী', 'অফিসের জন্য আদর্শ'],
+            'Dracaena Marginata (ড্রাকেনা)': ['লাল-বেগুনি পাতার কিনারা', 'উচ্চতা ৪-৬ ফুট পর্যন্ত', 'নিম্ন আলো ও শুষ্ক বাতাস সহ্য', 'অফিস কর্নার ও বারান্দা', 'টক্সিন শোষণে দক্ষ'],
+            'Chinese Evergreen (চাইনিজ এভারগ্রিন)': ['রূপালি-সবুজ পাতা', 'খুব কম আলো', 'ধীর বর্ধনশীল', 'ইনডোর ডেকর', 'স্টক শেষ']
+        };
+
+        const productDescriptions = {
+            'Snake Plant (মাতৃগাছ)': 'স্নেক প্ল্যান্ট বিশ্বের সেরা বায়ু পরিশোধক ইনডোর প্ল্যান্টগুলোর মধ্যে একটি। এটি রাতের বেলায় অক্সিজেন ত্যাগ করে এবং ঘরের বায়ু থেকে ফরমালডিহাইড, বেনজিন ও টলুইন দূর করে। প্রায় অন্ধকারেও টিকে থাকতে পারে।',
+            'Money Plant (মানি প্ল্যান্ট)': 'মানি প্ল্যান্ট খুব সহজে লতানো এবং যেকোনো পরিবেশে খাপ খাওয়াতে পারে। ভাস্কর্যের মতো জলের পাত্র বা মাটি দুই-ই সমান ভালো। ফেং শুই অনুসারে এটি ধন-সম্পদ ও সৌভাগ্য বয়ে আনে।',
+            'Monstera Deliciosa (মনস্টেরা)': 'মনস্টেরা বর্তমানে বিশ্বের সবচেয়ে ট্রেন্ডি ইনডোর প্ল্যান্ট। এর পাতায় প্রাকৃতিক ছিদ্র (ফেনেস্ট্রেশন) থাকে যা যেকোনো ঘরকে আধুনিক ও ট্রপিক্যাল লুক দেয়। এটি বায়ু থেকে টক্সিন দূর করে এবং খুব সহজে বড় হয়। লিভিং রুম, বারান্দা বা অফিস রিসেপশনের জন্য আদর্শ।',
+            'Areca Palm (অ্যারিকা পাম)': 'অ্যারিকা পাম ঘরের আর্দ্রতা নিয়ন্ত্রণে রাখে এবং প্রাকৃতিক হিউমিডিফায়ার হিসেবে কাজ করে। এটি পোষ্য প্রাণীদের জন্য নিরাপদ। ধীরে বড় হয় এবং ছায়া পছন্দ করে।',
+            'Spider Plant (স্পাইডার প্ল্যান্ট)': 'স্পাইডার প্ল্যান্ট ঝুলন্ত টবে অসাধারণ দেখায়। এটি মাদার অফ থাউজেন্ড নামেও পরিচিত, ছোট ছোট বেবি প্ল্যান্ট জন্মায়। খুবই হার্ডি এবং কার্বন মনোক্সাইড দূর করে।',
+            'Aloe Vera (এলোভেরা)': 'এলোভেরা একটি সুকুলেন্ট যা পোড়া, কাটা ছেঁড়া ও ত্বকের জ্বালাপোড়ায় ব্যবহার করা হয়। এর রস হজমশক্তি বাড়ায়। রোদে ভালো হয়, ভিতরেও রাখা যায়।',
+            'Rubber Plant (রাবার প্ল্যান্ট)': 'রাবার প্ল্যান্ট এর বড়, চকচকে গাঢ় সবুজ পাতার জন্য জনপ্রিয়। এটি ঘরের বায়ু থেকে টক্সিন শুষে নেয়। আর্দ্রতা ও পরোক্ষ আলো পছন্দ করে।',
+            'ZZ Plant (জেডজেড)': 'জেডজেড প্ল্যান্ট অফিস ও বাসার জন্য আদর্শ কারণ এটি প্রায় দুই মাস পানি ছাড়াও বাঁচতে পারে। এর মোমযুক্ত পাতা সূর্যের আলো প্রতিফলিত করে। খুবই কম রক্ষণাবেক্ষণ।',
+            'Dracaena Marginata (ড্রাকেনা)': 'ড্রাকেনা মার্জিনাটা দেখতে অনেকটা মিনি পাম গাছের মতো। এর সরু সরু পাতা এবং লালচে ধার যেকোনো ঘরকে স্টাইলিশ করে তোলে। এটি অত্যন্ত কম রক্ষণাবেক্ষণের প্ল্যান্ট এবং ভুলেও মারা যায় না। বেডরুম, ড্রইং রুম বা অফিসের ফাঁকা কোণা ভরাট করার জন্য উপযুক্ত। জেনন লাইট বা টিউব লাইটের নিচেও ভালো থাকে।',
+            'Chinese Evergreen (চাইনিজ এভারগ্রিন)': 'চাইনিজ এভারগ্রিন এর পাতায় রুপালি-সবুজ প্যাটার্ন, যেকোনো কোণায় সৌন্দর্য বাড়ায়। এটি অন্ধকারেও বেঁচে থাকতে পারে এবং অফিস ডেস্কের জন্য চমৎকার।'
+        };
+
+        function quickViewAndBuy(name, price, img) {
+            openModal(name, `৳ ${price}`, 'In Stock', productDescriptions[name] || 'ইনডোর প্ল্যান্টের বিবরণ', img);
+        }
+
+        function openModal(name, price, stock, desc, img) {
+            document.getElementById("modal").style.display = "flex";
+            document.body.style.overflow = "hidden";
+            document.getElementById("modal-name").innerText = name;
+            document.getElementById("modal-price").innerText = price;
+            const stockElement = document.getElementById("modal-stock");
+            stockElement.innerText = stock;
+            if (stock === 'In Stock') {
+                stockElement.className = 'stock-status in-stock';
+                stockElement.innerHTML = `<i class="fas fa-check-circle"></i> ${stock}`;
+            } else {
+                stockElement.className = 'stock-status';
+                stockElement.innerHTML = `<i class="fas fa-clock"></i> ${stock}`;
+            }
+            document.getElementById("modal-desc").innerText = desc;
+            document.getElementById("modal-img").src = img;
+            document.getElementById("q").value = 1;
+
+            const featuresList = document.getElementById("modal-features");
+            featuresList.innerHTML = '';
+            if (productFeatures[name]) {
+                productFeatures[name].forEach(f => {
+                    const li = document.createElement('li');
+                    li.textContent = f;
+                    featuresList.appendChild(li);
+                });
+            }
+
+            const priceNumber = parseInt(price.replace('৳ ', '').replace(',', ''));
+            currentProduct = { name, price: priceNumber, stock, img };
+
+            const addCartBtn = document.getElementById('add-cart-btn');
+            const buyNowBtn = document.getElementById('buy-now-modal-btn');
+
+            if (stock !== 'In Stock') {
+                addCartBtn.innerHTML = '<i class="fas fa-clock"></i> Pre-Order';
+                addCartBtn.style.background = '#ff9800';
+                buyNowBtn.innerHTML = '<i class="fas fa-bell"></i> Notify Me';
+                buyNowBtn.style.borderColor = '#ff9800';
+                buyNowBtn.style.color = '#ff9800';
+            } else {
+                addCartBtn.innerHTML = '<i class="fas fa-cart-plus"></i> Add to Cart';
+                addCartBtn.style.background = '#2e7d32';
+                buyNowBtn.innerHTML = '<i class="fas fa-bolt"></i> Buy Now';
+                buyNowBtn.style.borderColor = '#388e3c';
+                buyNowBtn.style.color = '#388e3c';
+            }
+        }
+
+        function closeModal() {
+            document.getElementById("modal").style.display = "none";
+            document.body.style.overflow = "auto";
+        }
+
+        function outsideClose(e) {
+            if (e.target.classList.contains("modal")) closeModal();
+        }
+        document.addEventListener("keydown", function(e) { if (e.key === "Escape") closeModal(); });
+
+        function qty(val) {
+            let q = document.getElementById("q");
+            let num = parseInt(q.value);
+            if (num + val >= 1) q.value = num + val;
+        }
+
+        function handleAddToCart() {
+            const quantity = parseInt(document.getElementById('q').value);
+            const total = currentProduct.price * quantity;
+            if (currentProduct.stock !== 'In Stock') {
+                alert(`✅ Pre-order placed: ${quantity} x ${currentProduct.name}\nWe'll notify you when stock arrives.`);
+            } else {
+                alert(`✅ Added ${quantity} x ${currentProduct.name} to cart!\nTotal: ৳ ${total}`);
+                const cartCount = document.querySelector('.cart-count');
+                let currentCount = parseInt(cartCount.textContent);
+                cartCount.textContent = currentCount + quantity;
+                let cart = JSON.parse(localStorage.getItem('plantBazarCart')) || [];
+                cart.push({ name: currentProduct.name, price: currentProduct.price, quantity, img: currentProduct.img });
+                localStorage.setItem('plantBazarCart', JSON.stringify(cart));
+            }
+            closeModal();
+        }
+
+        function handleBuyNow() {
+            if (currentProduct.stock !== 'In Stock') {
+                alert(`🔔 We will notify you when ${currentProduct.name} is available.`);
+                closeModal();
+            } else {
+                const q = document.getElementById('q').value;
+                window.location.href = `confirm.html?product=${encodeURIComponent(currentProduct.name)}&price=${currentProduct.price}&qty=${q}`;
+            }
+        }
+
+        function subscribeNewsletter() {
+            const email = document.getElementById('newsletterEmail').value;
+            if (email && email.includes('@')) {
+                alert(`📧 Thank you for subscribing with ${email}! Plant care tips & offers will be sent.`);
+                document.getElementById('newsletterEmail').value = '';
+            } else {
+                alert('Please enter a valid email address');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const cart = JSON.parse(localStorage.getItem('plantBazarCart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.querySelector('.cart-count').textContent = totalItems || 0;
+        });
+
+        window.quickViewAndBuy = quickViewAndBuy;
+        window.closeModal = closeModal;
+        window.outsideClose = outsideClose;
+        window.qty = qty;
+        window.handleAddToCart = handleAddToCart;
+        window.handleBuyNow = handleBuyNow;
+        window.subscribeNewsletter = subscribeNewsletter;
+    </script>
+</body>
+</html>

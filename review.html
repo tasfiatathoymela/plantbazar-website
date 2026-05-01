@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantBazar - Customer Reviews</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #fefefe;
+            color: #333;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 2.5rem;
+            background: white;
+            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1b5e20;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .logo::before {
+            content: '🌿';
+            font-size: 2.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2e7d32;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 0.7rem 1.8rem;
+            border-radius: 2rem;
+            border: 2px solid #81c784;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+        }
+
+        /* Plants Dropdown Styles */
+        .plants-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-trigger {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.7rem 1.8rem;
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+            border: none;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-trigger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .dropdown-arrow {
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .plants-dropdown:hover .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 15px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: 750px;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+
+        .plants-dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .dropdown-header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e8f5e9;
+        }
+
+        .dropdown-title {
+            font-size: 1.5rem;
+            color: #1b5e20;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .dropdown-subtitle {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .dropdown-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .dropdown-category-card {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: #f8fff8;
+            border-radius: 12px;
+            border: 1px solid #e8f5e9;
+        }
+
+        .category-image {
+            width: 70px;
+            height: 70px;
+            border-radius: 10px;
+            background-size: cover;
+            background-position: center;
+            margin-right: 15px;
+        }
+
+        .category-info h4 {
+            font-size: 1rem;
+            color: #1b5e20;
+            margin-bottom: 5px;
+        }
+
+        .category-info p {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .category-count {
+            font-size: 0.7rem;
+            color: #4caf50;
+            background: #e8f5e9;
+            padding: 3px 8px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        .view-collection-btn.small-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            background: #4caf50;
+            color: white;
+            text-decoration: none;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            margin-top: 5px;
+        }
+
+        .view-collection-btn.small-btn:hover {
+            background: #2e7d32;
+        }
+
+        .cart-container {
+            position: relative;
+        }
+
+        .cart {
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #1b5e20;
+            position: relative;
+            padding: 8px;
+            border-radius: 50%;
+            text-decoration: none;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff4757;
+            color: white;
+            font-size: 0.75rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 50%;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        /* Hero Section */
+        .review-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('picture2.avif');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .review-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .rating-overview {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 400px;
+            margin: 2rem auto 0;
+        }
+
+        .overall-rating {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #FFD700;
+        }
+
+        .stars-large {
+            font-size: 1.8rem;
+            color: #FFD700;
+            margin: 0.5rem 0;
+        }
+
+        .total-reviews {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Rating Distribution */
+        .rating-distribution {
+            max-width: 400px;
+            margin: 2rem auto 0;
+            text-align: left;
+        }
+
+        .rating-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .rating-label {
+            min-width: 60px;
+            font-size: 0.9rem;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #FFD700;
+            border-radius: 4px;
+        }
+
+        .rating-count {
+            min-width: 40px;
+            font-size: 0.9rem;
+            text-align: right;
+        }
+
+        /* Review Form Section */
+        .add-review-section {
+            max-width: 800px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .form-title {
+            font-size: 2rem;
+            color: #1b5e20;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .review-form {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: #2e7d32;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #c8e6c9;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: #4caf50;
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .rating-input {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .star-rating {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .star-rating i {
+            font-size: 2rem;
+            color: #ddd;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .star-rating i.active,
+        .star-rating i:hover {
+            color: #FFD700;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(76, 175, 80, 0.3);
+        }
+
+        /* Latest Reviews Section */
+        .latest-reviews-section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #1b5e20;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, #4caf50, #81c784);
+            border-radius: 2px;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e8f5e9;
+            transition: transform 0.3s ease;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.1);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .reviewer-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-right: 1rem;
+        }
+
+        .reviewer-info {
+            flex: 1;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+            color: #1b5e20;
+        }
+
+        .review-date {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .review-rating {
+            color: #FFD700;
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        .review-text {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .no-reviews {
+            text-align: center;
+            padding: 3rem;
+            background: #f8fff8;
+            border-radius: 15px;
+            grid-column: 1 / -1;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1b5e20, #2e7d32);
+            color: white;
+            padding: 3rem 2rem 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .footer-box h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #c8e6c9;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-box h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: #81c784;
+        }
+
+        .footer-box p, .footer-box a {
+            color: #e8f5e9;
+            line-height: 1.6;
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+
+        .footer-box ul {
+            list-style: none;
+        }
+
+        .footer-box ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-box ul li a:hover {
+            color: #81c784;
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            transform: translateY(-3px);
+            background: #4caf50;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.8rem;
+            color: #c8e6c9;
+        }
+
+        @media (max-width: 992px) {
+            .dropdown-menu {
+                width: 600px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.8rem;
+            }
+
+            .nav-links a,
+            .dropdown-trigger {
+                padding: 0.5rem 1.2rem;
+                font-size: 0.9rem;
+            }
+
+            .dropdown-menu {
+                width: 90vw;
+                left: 50%;
+                padding: 20px;
+            }
+
+            .dropdown-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .review-hero h1 {
+                font-size: 2rem;
+            }
+
+            .review-hero p {
+                font-size: 1rem;
+            }
+
+            .overall-rating {
+                font-size: 2.5rem;
+            }
+
+            .stars-large {
+                font-size: 1.5rem;
+            }
+
+            .review-form {
+                padding: 1.5rem;
+            }
+
+            .star-rating i {
+                font-size: 1.8rem;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-box h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .social-icons {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .nav-links a,
+            .dropdown-trigger {
+                width: 100%;
+                text-align: center;
+            }
+
+            .plants-dropdown {
+                width: 100%;
+            }
+
+            .dropdown-menu {
+                width: 100vw;
+                left: 0;
+                transform: none;
+            }
+
+            .rating-input {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .review-card {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar">
+    <a href="forntp.html" class="logo">PlantBazar</a>
+    
+    <ul class="nav-links">
+        <li><a href="forntp.html">Home</a></li>
+        
+        <!-- Plants Dropdown -->
+        <li class="plants-dropdown">
+            <button class="dropdown-trigger">
+                Plants 
+                <span class="dropdown-arrow">▼</span>
+            </button>
+            
+            <div class="dropdown-menu">
+                <!-- Header Section -->
+                <div class="dropdown-header">
+                    <h3 class="dropdown-title">
+                        <i class="fas fa-leaf"></i>
+                        Plant Categories
+                    </h3>
+                    <p class="dropdown-subtitle">Browse our beautiful collection of plants</p>
+                </div>
+                
+                <!-- Categories Grid -->
+                <div class="dropdown-grid">
+                    <!-- Flower Plants -->
+                    <div class="dropdown-category-card">
+                        <div class="category-image" style="background-image: url('flower.jpg');"></div>
+                        <div class="category-info">
+                            <h4>Flower Plants</h4>
+                            <p>Rose, Lily, Tulip & more</p>
+                            <span class="category-count">42 plants</span>
+                            <a href="flower1.html" class="view-collection-btn small-btn">
+                                <i class="fas fa-arrow-right"></i>
+                                View Collection
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Fruit Plants -->
+                    <div class="dropdown-category-card">
+                        <div class="category-image" style="background-image: url('fruits.jpg');"></div>
+                        <div class="category-info">
+                            <h4>Fruit Plants</h4>
+                            <p>Mango, Guava, Lemon</p>
+                            <span class="category-count">28 plants</span>
+                            <a href="fruit1.html" class="view-collection-btn small-btn">
+                                <i class="fas fa-arrow-right"></i>
+                                View Collection
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Seeds -->
+                    <div class="dropdown-category-card">
+                        <div class="category-image" style="background-image: url('seed.jpg');"></div>
+                        <div class="category-info">
+                            <h4>Seeds</h4>
+                            <p>Vegetable & Flower seeds</p>
+                            <span class="category-count">65 items</span>
+                            <a href="seed1.html" class="view-collection-btn small-btn">
+                                <i class="fas fa-arrow-right"></i>
+                                View Collection
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Indoor Plants -->
+                    <div class="dropdown-category-card">
+                        <div class="category-image" style="background-image: url('i7.jpeg');"></div>
+                        <div class="category-info">
+                            <h4>Indoor Plants</h4>
+                            <p>Snake plant, Money plant</p>
+                            <span class="category-count">35 plants</span>
+                            <a href="indoor1.html" class="view-collection-btn small-btn">
+                                <i class="fas fa-arrow-right"></i>
+                                View Collection
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </li>
+        
+        <li><a href="review.html" class="active">Review</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+    
+    <div class="cart-container">
+        <a href="cart.html" class="cart">🛒 <span class="cart-count">0</span></a>
+    </div>
+</nav>
+
+<!-- Review Hero Section -->
+<section class="review-hero">
+    <h1>Customer Reviews</h1>
+    <p>Share your experience with PlantBazar products</p>
+    
+    <div class="rating-overview" id="ratingOverview">
+        <div class="overall-rating">4.7</div>
+        <div class="stars-large">★★★★★</div>
+        <div class="total-reviews">Based on 15 reviews</div>
+        
+        <!-- Rating Distribution -->
+        <div class="rating-distribution">
+            <div class="rating-bar">
+                <span class="rating-label">5 star</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 80%"></div>
+                </div>
+                <span class="rating-count">12</span>
+            </div>
+            <div class="rating-bar">
+                <span class="rating-label">4 star</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 13%"></div>
+                </div>
+                <span class="rating-count">2</span>
+            </div>
+            <div class="rating-bar">
+                <span class="rating-label">3 star</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 7%"></div>
+                </div>
+                <span class="rating-count">1</span>
+            </div>
+            <div class="rating-bar">
+                <span class="rating-label">2 star</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%"></div>
+                </div>
+                <span class="rating-count">0</span>
+            </div>
+            <div class="rating-bar">
+                <span class="rating-label">1 star</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%"></div>
+                </div>
+                <span class="rating-count">0</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Review Form Section -->
+<section class="add-review-section">
+    <h2 class="form-title">Write a Review</h2>
+    
+    <div class="review-form">
+        <form id="reviewForm" onsubmit="event.preventDefault(); submitReview();">
+            <div class="form-group">
+                <label class="form-label">Your Name *</label>
+                <input type="text" class="form-input" id="name" placeholder="Enter your name" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Email Address *</label>
+                <input type="email" class="form-input" id="email" placeholder="Enter your email" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Your Rating *</label>
+                <div class="rating-input">
+                    <div class="star-rating" id="starRating">
+                        <i class="far fa-star" data-rating="1"></i>
+                        <i class="far fa-star" data-rating="2"></i>
+                        <i class="far fa-star" data-rating="3"></i>
+                        <i class="far fa-star" data-rating="4"></i>
+                        <i class="far fa-star" data-rating="5"></i>
+                    </div>
+                    <input type="hidden" id="selectedRating" value="0">
+                    <span id="ratingText">Click to rate</span>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Your Review *</label>
+                <textarea class="form-textarea" id="review" 
+                          placeholder="Share your experience with PlantBazar..." 
+                          required></textarea>
+            </div>
+            
+            <button type="submit" class="submit-btn">
+                <i class="fas fa-paper-plane"></i> Submit Review
+            </button>
+        </form>
+    </div>
+</section>
+
+<!-- Latest Reviews Section -->
+<section class="latest-reviews-section">
+    <h2 class="section-title">Latest Reviews</h2>
+    
+    <div class="reviews-grid" id="latestReviews">
+        <!-- Reviews will be loaded here by JavaScript -->
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-box">
+            <h3>PlantBazar</h3>
+            <p>Your trusted online plant shop. Grow green, live healthy.</p>
+            <div class="social-icons">
+                <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="forntp.html">Home</a></li>
+                <li><a href="flower1.html">Flower Plants</a></li>
+                <li><a href="fruit1.html">Fruit Plants</a></li>
+                <li><a href="seed1.html">Seed Plants</a></li>
+                <li><a href="indoor1.html">Indoor Plants</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-box">
+            <h3>Contact Info</h3>
+            <p>📍 Dhaka, Bangladesh</p>
+            <p>📞 +880 1234-567890</p>
+            <p>📧 plantbazar@gmail.com</p>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>© 2024 PlantBazar • All rights reserved</p>
+    </div>
+</footer>
+
+<script>
+    // Sample reviews data
+    let reviews = [
+        {
+            name: "Tawhid Islam",
+            rating: 5,
+            review: "The website is stable, with no visible downtime or issues. Great experience!",
+            created_at: "2025-04-19 23:09:07"
+        },
+        {
+            name: "Tabassum Nolok",
+            rating: 5,
+            review: "The slideshow in the \"Explore Our Tech Categories\" section works perfectly. Very user-friendly!",
+            created_at: "2025-04-19 23:13:18"
+        },
+        {
+            name: "Nabeeha",
+            rating: 5,
+            review: "wow! Amazing collection of plants. Highly recommended!",
+            created_at: "2025-05-06 11:13:32"
+        },
+        {
+            name: "Rahim Khan",
+            rating: 4,
+            review: "Good quality plants. Delivery was on time. Would buy again.",
+            created_at: "2025-05-10 14:23:45"
+        },
+        {
+            name: "Karima Begum",
+            rating: 5,
+            review: "Excellent service! The plants arrived in perfect condition.",
+            created_at: "2025-05-12 09:15:20"
+        }
+    ];
+
+    // Star Rating System
+    const stars = document.querySelectorAll('#starRating i');
+    const ratingText = document.getElementById('ratingText');
+    const selectedRating = document.getElementById('selectedRating');
+    let currentRating = 0;
+
+    stars.forEach(star => {
+        star.addEventListener('click', function() {
+            currentRating = parseInt(this.getAttribute('data-rating'));
+            selectedRating.value = currentRating;
+            
+            // Update stars
+            stars.forEach((s, index) => {
+                if (index < currentRating) {
+                    s.classList.remove('far');
+                    s.classList.add('fas', 'active');
+                } else {
+                    s.classList.remove('fas', 'active');
+                    s.classList.add('far');
+                }
+            });
+            
+            // Update text
+            const ratings = {
+                1: "Poor",
+                2: "Fair",
+                3: "Good",
+                4: "Very Good",
+                5: "Excellent"
+            };
+            ratingText.textContent = `${ratings[currentRating]} (${currentRating} star)`;
+        });
+        
+        star.addEventListener('mouseover', function() {
+            const rating = parseInt(this.getAttribute('data-rating'));
+            stars.forEach((s, index) => {
+                if (index < rating) {
+                    s.classList.remove('far');
+                    s.classList.add('fas');
+                }
+            });
+        });
+        
+        star.addEventListener('mouseout', function() {
+            stars.forEach((s, index) => {
+                if (index >= currentRating) {
+                    s.classList.remove('fas');
+                    s.classList.add('far');
+                } else {
+                    s.classList.remove('far');
+                    s.classList.add('fas', 'active');
+                }
+            });
+        });
+    });
+
+    // Display reviews
+    function displayReviews() {
+        const reviewsGrid = document.getElementById('latestReviews');
+        
+        if (reviews.length > 0) {
+            let html = '';
+            reviews.forEach(review => {
+                const stars = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+                const date = new Date(review.created_at).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+                
+                html += `
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="reviewer-avatar">${review.name.charAt(0).toUpperCase()}</div>
+                            <div class="reviewer-info">
+                                <div class="reviewer-name">${review.name}</div>
+                                <div class="review-date">${date}</div>
+                            </div>
+                        </div>
+                        <div class="review-rating">${stars}</div>
+                        <p class="review-text">${review.review}</p>
+                    </div>
+                `;
+            });
+            
+            reviewsGrid.innerHTML = html;
+        } else {
+            reviewsGrid.innerHTML = `
+                <div class="no-reviews">
+                    <i class="fas fa-comment" style="font-size: 3rem; color: #81c784; margin-bottom: 1rem;"></i>
+                    <h3>No reviews yet</h3>
+                    <p>Be the first to share your experience!</p>
+                </div>
+            `;
+        }
+    }
+
+    // Submit review
+    function submitReview() {
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const review = document.getElementById('review').value.trim();
+        
+        if (selectedRating.value === '0') {
+            alert('Please select a rating');
+            return;
+        }
+        
+        if (!name || !email || !review) {
+            alert('Please fill in all fields');
+            return;
+        }
+        
+        // Create new review
+        const newReview = {
+            name: name,
+            rating: parseInt(selectedRating.value),
+            review: review,
+            created_at: new Date().toISOString()
+        };
+        
+        // Add to reviews array
+        reviews.unshift(newReview);
+        
+        // Refresh display
+        displayReviews();
+        
+        // Reset form
+        document.getElementById('name').value = '';
+        document.getElementById('email').value = '';
+        document.getElementById('review').value = '';
+        selectedRating.value = '0';
+        currentRating = 0;
+        stars.forEach(star => {
+            star.classList.remove('fas', 'active');
+            star.classList.add('far');
+        });
+        ratingText.textContent = 'Click to rate';
+        
+        // Update stats
+        updateStats();
+        
+        alert('Thank you for your review!');
+    }
+
+    // Update statistics
+    function updateStats() {
+        const totalReviews = reviews.length;
+        let totalRating = 0;
+        let ratingCounts = {5:0, 4:0, 3:0, 2:0, 1:0};
+        
+        reviews.forEach(review => {
+            totalRating += review.rating;
+            ratingCounts[review.rating]++;
+        });
+        
+        const avgRating = totalReviews > 0 ? (totalRating / totalReviews).toFixed(1) : "0.0";
+        
+        const ratingOverview = document.getElementById('ratingOverview');
+        
+        if (totalReviews > 0) {
+            let distributionHtml = '';
+            for (let i = 5; i >= 1; i--) {
+                const percentage = (ratingCounts[i] / totalReviews) * 100;
+                distributionHtml += `
+                    <div class="rating-bar">
+                        <span class="rating-label">${i} star</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${percentage}%"></div>
+                        </div>
+                        <span class="rating-count">${ratingCounts[i]}</span>
+                    </div>
+                `;
+            }
+            
+            ratingOverview.innerHTML = `
+                <div class="overall-rating">${avgRating}</div>
+                <div class="stars-large">${'★'.repeat(Math.round(avgRating)) + '☆'.repeat(5 - Math.round(avgRating))}</div>
+                <div class="total-reviews">Based on ${totalReviews} reviews</div>
+                <div class="rating-distribution">${distributionHtml}</div>
+            `;
+        }
+    }
+
+    // Initialize
+    displayReviews();
+    updateCartCount();
+
+    function updateCartCount() {
+        const cartCount = document.querySelector('.cart-count');
+        cartCount.textContent = '0';
+    }
+</script>
+
+</body>
+</html>
